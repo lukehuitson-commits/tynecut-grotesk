@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="accent.sidecaron" format="2">
+  <outline>
+    <contour>
+      <point x="-55" y="0" type="line"/>
+      <point x="92" y="0" type="line"/>
+      <point x="-31" y="-330" type="line"/>
+      <point x="-130" y="-330" type="line"/>
+    </contour>
+  </outline>
+</glyph>

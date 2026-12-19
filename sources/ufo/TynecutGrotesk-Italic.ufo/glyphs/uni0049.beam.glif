@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0049.beam" format="2">
+  <advance width="918"/>
+  <anchor x="640" y="1532" name="top"/>
+  <anchor x="407" y="46" name="cedilla"/>
+  <anchor x="547" y="48" name="ogonek"/>
+  <anchor x="350" y="-112" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="90" y="0" type="line"/>
+      <point x="34" y="158" type="line"/>
+      <point x="312" y="158" type="line"/>
+      <point x="503" y="1243" type="line"/>
+      <point x="309" y="1243" type="line"/>
+      <point x="253" y="1400" type="line"/>
+      <point x="896" y="1400" type="line"/>
+      <point x="952" y="1243" type="line"/>
+      <point x="674" y="1243" type="line"/>
+      <point x="483" y="158" type="line"/>
+      <point x="677" y="158" type="line"/>
+      <point x="733" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -20,5 +20,8 @@ def main():
         sharpness.deliver(work/'Fonts', ROOT)
         if '--keep-mitre' in sys.argv:
             release96.deliver(ROOT/'build'/'mitre',work/'Fonts')
+    if '--ufo' in sys.argv:
+        subprocess.run([sys.executable, str(SOURCES/'export_ufo.py')], check=True)
+        subprocess.run([sys.executable, str(SOURCES/'verify_ufo.py'), '--input', str(ROOT/'build/ufo')], check=True)
     print('Built both Tynecut Grotesk styles in fonts/ttf and fonts/woff2.')
 if __name__=='__main__':main()

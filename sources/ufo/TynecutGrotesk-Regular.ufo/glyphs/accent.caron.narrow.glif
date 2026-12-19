@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="accent.caron.narrow" format="2">
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="0" y="0" name="_topstack"/>
+  <anchor x="0" y="350" name="topstack"/>
+  <outline>
+    <contour>
+      <point x="-98" y="274" type="line"/>
+      <point x="0" y="116" type="line"/>
+      <point x="98" y="274" type="line"/>
+      <point x="205" y="274" type="line"/>
+      <point x="49" y="0" type="line"/>
+      <point x="-49" y="0" type="line"/>
+      <point x="-204" y="274" type="line"/>
+    </contour>
+  </outline>
+</glyph>

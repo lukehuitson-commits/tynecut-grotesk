@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="accent.turncomma" format="2">
+  <outline>
+    <contour>
+      <point x="92" y="0" type="line"/>
+      <point x="-92" y="0" type="line"/>
+      <point x="-92" y="100" type="line"/>
+      <point x="32" y="308" type="line"/>
+      <point x="140" y="308" type="line"/>
+      <point x="51" y="159" type="line"/>
+      <point x="92" y="159" type="line"/>
+    </contour>
+  </outline>
+</glyph>

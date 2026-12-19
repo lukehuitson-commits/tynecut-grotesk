@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0307" format="2">
+  <unicode hex="0307"/>
+  <anchor x="-94" y="-24" name="_top"/>
+  <anchor x="-89" y="0" name="_topstack"/>
+  <anchor x="-39" y="286" name="topstack"/>
+  <outline>
+    <contour>
+      <point x="34" y="105" type="qcurve"/>
+      <point x="34" y="62"/>
+      <point x="3" y="31" type="qcurve"/>
+      <point x="-27" y="0"/>
+      <point x="-71" y="0" type="qcurve"/>
+      <point x="-114" y="0"/>
+      <point x="-145" y="31" type="qcurve"/>
+      <point x="-176" y="62"/>
+      <point x="-176" y="105" type="qcurve"/>
+      <point x="-176" y="149"/>
+      <point x="-145" y="179" type="qcurve"/>
+      <point x="-114" y="210"/>
+      <point x="-71" y="210" type="qcurve"/>
+      <point x="-27" y="210"/>
+      <point x="3" y="179" type="qcurve"/>
+      <point x="34" y="149"/>
+    </contour>
+  </outline>
+</glyph>

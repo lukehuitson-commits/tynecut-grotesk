@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0048.camber" format="2">
+  <advance width="1308"/>
+  <anchor x="835" y="1532" name="top"/>
+  <anchor x="986" y="22" name="cedilla"/>
+  <anchor x="987" y="27" name="ogonek"/>
+  <anchor x="541" y="-136" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="28" y="-24" type="line"/>
+      <point x="265" y="1324" type="line"/>
+      <point x="454" y="1424" type="line"/>
+      <point x="342" y="786" type="line"/>
+      <point x="1064" y="786" type="line"/>
+      <point x="1159" y="1324" type="line"/>
+      <point x="1348" y="1424" type="line"/>
+      <point x="1111" y="77" type="line"/>
+      <point x="922" y="-24" type="line"/>
+      <point x="1034" y="615" type="line"/>
+      <point x="312" y="615" type="line"/>
+      <point x="217" y="77" type="line"/>
+    </contour>
+  </outline>
+</glyph>

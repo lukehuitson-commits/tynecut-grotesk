@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0164.bridge" format="2">
+  <advance width="1166"/>
+  <anchor x="825" y="1882" name="top"/>
+  <anchor x="506" y="70" name="cedilla"/>
+  <anchor x="528" y="27" name="ogonek"/>
+  <anchor x="473" y="-118" name="bottom"/>
+  <outline>
+    <component base="uni0054.bridge"/>
+    <component base="uni030C" xOffset="853" yOffset="1532"/>
+  </outline>
+</glyph>

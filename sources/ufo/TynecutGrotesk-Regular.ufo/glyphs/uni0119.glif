@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0119" format="2">
+  <advance width="1110"/>
+  <unicode hex="0119"/>
+  <anchor x="555" y="1156" name="top"/>
+  <anchor x="766" y="-459" name="cedilla"/>
+  <anchor x="766" y="-483" name="ogonek"/>
+  <anchor x="766" y="-423" name="bottom"/>
+  <outline>
+    <component base="uni0065"/>
+    <component base="uni0328" xOffset="766" yOffset="48"/>
+  </outline>
+</glyph>

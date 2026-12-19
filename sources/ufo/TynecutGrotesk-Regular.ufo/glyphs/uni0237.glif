@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0237" format="2">
+  <advance width="532"/>
+  <unicode hex="0237"/>
+  <anchor x="334" y="1156" name="top"/>
+  <anchor x="248" y="-376" name="cedilla"/>
+  <anchor x="296" y="-371" name="ogonek"/>
+  <anchor x="232" y="-534" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="109" y="-422" type="line"/>
+      <point x="42" y="-422" type="line"/>
+      <point x="42" y="-266" type="line"/>
+      <point x="93" y="-266" type="line"/>
+      <point x="117" y="-266"/>
+      <point x="138" y="-262" type="qcurve"/>
+      <point x="160" y="-257"/>
+      <point x="179" y="-246" type="qcurve"/>
+      <point x="198" y="-235"/>
+      <point x="212" y="-219" type="qcurve"/>
+      <point x="227" y="-202"/>
+      <point x="235" y="-182" type="qcurve"/>
+      <point x="244" y="-161"/>
+      <point x="248" y="-139" type="qcurve"/>
+      <point x="252" y="-116"/>
+      <point x="252" y="-90" type="qcurve"/>
+      <point x="252" y="947" type="line"/>
+      <point x="423" y="1038" type="line"/>
+      <point x="423" y="-106" type="line"/>
+      <point x="423" y="-154"/>
+      <point x="412" y="-195" type="qcurve"/>
+      <point x="401" y="-237"/>
+      <point x="380" y="-272" type="qcurve"/>
+      <point x="360" y="-306"/>
+      <point x="332" y="-334" type="qcurve"/>
+      <point x="304" y="-362"/>
+      <point x="269" y="-381" type="qcurve"/>
+      <point x="234" y="-401"/>
+      <point x="194" y="-411" type="qcurve"/>
+      <point x="154" y="-422"/>
+      <point x="109" y="-422" type="qcurve"/>
+    </contour>
+  </outline>
+</glyph>

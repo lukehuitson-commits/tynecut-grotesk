@@ -1,0 +1,270 @@
+languagesystem DFLT dflt;
+
+@BaseGlyphs = [
+    uni0041 uni0042 uni0043 uni0044 uni0045 uni0046 uni0047 uni0048
+    uni0049 uni004A uni004B uni004C uni004D uni004E uni004F uni0050
+    uni0051 uni0052 uni0053 uni0054 uni0055 uni0056 uni0057 uni0058
+    uni0059 uni005A uni0061 uni0062 uni0064 uni0070 uni0071 uni0063
+    uni0065 uni0066 uni0067 uni0068 uni006E uni0069 uni006A uni006B
+    uni006C uni006D uni006F uni0072 uni0073 uni0074 uni0075 uni0076
+    uni0077 uni0078 uni0079 uni007A uni0048.camber uni004B.strut uni0041.spanA uni0049.beam
+    uni0058.truss uni0131 uni0237 uni00C0 uni00C0.alt uni00C1 uni00C1.alt uni00C2
+    uni00C2.alt uni00C3 uni00C3.alt uni00C4 uni00C4.alt uni00C5 uni00C5.alt uni00C7
+    uni00C8 uni00C9 uni00CA uni00CB uni00CC uni00CC.alt uni00CD uni00CD.alt
+    uni00CE uni00CE.alt uni00CF uni00CF.alt uni00D1 uni00D2 uni00D3 uni00D4
+    uni00D5 uni00D6 uni00D9 uni00DA uni00DB uni00DC uni00DD uni00E0
+    uni00E1 uni00E2 uni00E3 uni00E4 uni00E5 uni00E7 uni00E8 uni00E9
+    uni00EA uni00EB uni00EC uni00ED uni00EE uni00EF uni00F1 uni00F2
+    uni00F3 uni00F4 uni00F5 uni00F6 uni00F9 uni00FA uni00FB uni00FC
+    uni00FD uni00FF uni0100 uni0100.alt uni0101 uni0102 uni0102.alt uni0103
+    uni0104 uni0104.alt uni0105 uni0106 uni0107 uni0108 uni0109 uni010A
+    uni010B uni010C uni010D uni010E uni010F uni0112 uni0113 uni0114
+    uni0115 uni0116 uni0117 uni0118 uni0119 uni011A uni011B uni011C
+    uni011D uni011E uni011F uni0120 uni0121 uni0122 uni0123 uni0124
+    uni0124.alt uni0125 uni0128 uni0128.alt uni0129 uni012A uni012A.alt uni012B
+    uni012C uni012C.alt uni012D uni012E uni012E.alt uni012F uni0130 uni0130.alt
+    uni0134 uni0135 uni0136 uni0136.alt uni0137 uni0139 uni013A uni013B
+    uni013C uni013D uni013E uni0143 uni0144 uni0145 uni0146 uni0147
+    uni0148 uni014C uni014D uni014E uni014F uni0150 uni0151 uni0154
+    uni0155 uni0156 uni0157 uni0158 uni0159 uni015A uni015B uni015C
+    uni015D uni015E uni015F uni0160 uni0161 uni0162 uni0163 uni0164
+    uni0165 uni0168 uni0169 uni016A uni016B uni016C uni016D uni016E
+    uni016F uni0170 uni0171 uni0172 uni0173 uni0174 uni0175 uni0176
+    uni0177 uni0178 uni0179 uni017A uni017B uni017C uni017D uni017E
+    uni0218 uni0219 uni021A uni021B uni1E80 uni1E81 uni1E82 uni1E83
+    uni1E84 uni1E85 uni1EF2 uni1EF3 uni1EF8 uni1EF9 uni00C6 uni00E6
+    uni0152 uni0153 uni00D8 uni00F8 uni0141 uni0142 uni00DF uni1E9E
+    uni0054.bridge uni0162.bridge uni0164.bridge uni021A.bridge uni00D0 uni00F0 uni00DE uni00FE
+    uni0110 uni0111 uni0126 uni0127 uni25CC uni01FE uni01FF uni1EBC
+    uni1EBD uni01D3 uni01D4 uni01CD uni01CD.alt uni01CE uni021E uni021E.alt
+    uni021F uni01E8 uni01E8.alt uni01E9 uni01E6 uni01E7 uni20B9
+];
+
+@CombiningMarks = [
+    uni0300 uni0301 uni0302 uni0303 uni0304 uni0306 uni0307 uni0308
+    uni030A uni030B uni030C uni0326 uni0327 uni0328 accent.acute.narrow accent.grave.narrow
+    accent.macron.narrow accent.circumflex.narrow accent.breve.narrow accent.tilde.narrow accent.dieresis.narrow accent.caron.narrow
+];
+
+@TopMarks = [
+    uni0300 uni0301 uni0302 uni0303 uni0304 uni0306 uni0307 uni0308
+    uni030A uni030B uni030C accent.acute.narrow accent.grave.narrow accent.macron.narrow accent.circumflex.narrow accent.breve.narrow
+    accent.tilde.narrow accent.dieresis.narrow accent.caron.narrow
+];
+
+table GDEF {
+    GlyphClassDef @BaseGlyphs, , @CombiningMarks, ;
+} GDEF;
+
+feature ss07 {
+    featureNames { name "Straight H"; };
+    sub uni0048 by uni0048.camber;
+    sub uni0124 by uni0124.alt;
+    sub uni021E by uni021E.alt;
+} ss07;
+
+feature ss14 {
+    featureNames { name "Beam"; };
+    sub uni0049 by uni0049.beam;
+    sub uni00CC by uni00CC.alt;
+    sub uni00CD by uni00CD.alt;
+    sub uni00CE by uni00CE.alt;
+    sub uni00CF by uni00CF.alt;
+    sub uni0128 by uni0128.alt;
+    sub uni012A by uni012A.alt;
+    sub uni012C by uni012C.alt;
+    sub uni012E by uni012E.alt;
+    sub uni0130 by uni0130.alt;
+} ss14;
+
+feature ss15 {
+    featureNames { name "Keel"; };
+    sub uni004B by uni004B.strut;
+    sub uni0136 by uni0136.alt;
+    sub uni01E8 by uni01E8.alt;
+} ss15;
+
+feature ss16 {
+    featureNames { name "Truss"; };
+    sub uni0058 by uni0058.truss;
+} ss16;
+
+feature ss19 {
+    featureNames { name "Straight A"; };
+    sub uni0041 by uni0041.spanA;
+    sub uni00C0 by uni00C0.alt;
+    sub uni00C1 by uni00C1.alt;
+    sub uni00C2 by uni00C2.alt;
+    sub uni00C3 by uni00C3.alt;
+    sub uni00C4 by uni00C4.alt;
+    sub uni00C5 by uni00C5.alt;
+    sub uni0100 by uni0100.alt;
+    sub uni0102 by uni0102.alt;
+    sub uni0104 by uni0104.alt;
+    sub uni01CD by uni01CD.alt;
+} ss19;
+
+feature sups {
+    sub uni0030 by uni2070;
+    sub uni0031 by uni00B9;
+    sub uni0032 by uni00B2;
+    sub uni0033 by uni00B3;
+    sub uni0034 by uni2074;
+    sub uni0035 by uni2075;
+    sub uni0036 by uni2076;
+    sub uni0037 by uni2077;
+    sub uni0038 by uni2078;
+    sub uni0039 by uni2079;
+} sups;
+
+feature tnum {
+    sub uni0030 by uni0030.tnum;
+    sub uni0031 by uni0031.tnum;
+    sub uni0032 by uni0032.tnum;
+    sub uni0033 by uni0033.tnum;
+    sub uni0034 by uni0034.tnum;
+    sub uni0035 by uni0035.tnum;
+    sub uni0036 by uni0036.tnum;
+    sub uni0037 by uni0037.tnum;
+    sub uni0038 by uni0038.tnum;
+    sub uni0039 by uni0039.tnum;
+} tnum;
+
+feature ss17 {
+    featureNames { name "Bridge"; };
+    sub uni0054 by uni0054.bridge;
+    sub uni0162 by uni0162.bridge;
+    sub uni0164 by uni0164.bridge;
+    sub uni021A by uni021A.bridge;
+} ss17;
+
+feature ss18 {
+    featureNames { name "Nut"; };
+    sub uni2022 by uni2022.nut;
+} ss18;
+
+feature aalt {
+    sub uni0041 by uni0041.spanA;
+    sub uni0048 by uni0048.camber;
+    sub uni0049 by uni0049.beam;
+    sub uni004B by uni004B.strut;
+    sub uni0054 by uni0054.bridge;
+    sub uni0058 by uni0058.truss;
+    sub uni2022 by uni2022.nut;
+    sub uni00C0 by uni00C0.alt;
+    sub uni00C1 by uni00C1.alt;
+    sub uni00C2 by uni00C2.alt;
+    sub uni00C3 by uni00C3.alt;
+    sub uni00C4 by uni00C4.alt;
+    sub uni00C5 by uni00C5.alt;
+    sub uni00CC by uni00CC.alt;
+    sub uni00CD by uni00CD.alt;
+    sub uni00CE by uni00CE.alt;
+    sub uni00CF by uni00CF.alt;
+    sub uni0100 by uni0100.alt;
+    sub uni0102 by uni0102.alt;
+    sub uni0104 by uni0104.alt;
+    sub uni0124 by uni0124.alt;
+    sub uni0128 by uni0128.alt;
+    sub uni012A by uni012A.alt;
+    sub uni012C by uni012C.alt;
+    sub uni012E by uni012E.alt;
+    sub uni0130 by uni0130.alt;
+    sub uni0136 by uni0136.alt;
+    sub uni0162 by uni0162.bridge;
+    sub uni0164 by uni0164.bridge;
+    sub uni021A by uni021A.bridge;
+    sub uni01CD by uni01CD.alt;
+    sub uni021E by uni021E.alt;
+    sub uni01E8 by uni01E8.alt;
+} aalt;
+
+feature pnum {
+    sub uni0030.tnum by uni0030;
+    sub uni0031.tnum by uni0031;
+    sub uni0032.tnum by uni0032;
+    sub uni0033.tnum by uni0033;
+    sub uni0034.tnum by uni0034;
+    sub uni0035.tnum by uni0035;
+    sub uni0036.tnum by uni0036;
+    sub uni0037.tnum by uni0037;
+    sub uni0038.tnum by uni0038;
+    sub uni0039.tnum by uni0039;
+} pnum;
+
+lookup Dotless {
+    sub uni0069 by uni0131;
+    sub uni006A by uni0237;
+    sub uni012F by uni0131 uni0328;
+} Dotless;
+
+lookup NarrowMarks {
+    sub uni0300 by accent.grave.narrow;
+    sub uni0301 by accent.acute.narrow;
+    sub uni0302 by accent.circumflex.narrow;
+    sub uni0303 by accent.tilde.narrow;
+    sub uni0304 by accent.macron.narrow;
+    sub uni0306 by accent.breve.narrow;
+    sub uni0308 by accent.dieresis.narrow;
+    sub uni030C by accent.caron.narrow;
+} NarrowMarks;
+
+feature ccmp {
+    lookup ApplyDotless {
+        lookupflag UseMarkFilteringSet @TopMarks;
+        sub [uni0069 uni006A uni012F]' lookup Dotless [uni0300 uni0301 uni0302 uni0303 uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C accent.acute.narrow accent.grave.narrow accent.macron.narrow accent.circumflex.narrow accent.breve.narrow accent.tilde.narrow accent.dieresis.narrow accent.caron.narrow];
+    } ApplyDotless;
+    lookup ApplyNarrowMarks {
+        lookupflag UseMarkFilteringSet @TopMarks;
+        sub [uni0049 uni006C uni0131 uni0237] [uni0300 uni0301 uni0302 uni0303 uni0304 uni0306 uni0308 uni030C]' lookup NarrowMarks;
+    } ApplyNarrowMarks;
+    lookupflag UseMarkFilteringSet @TopMarks;
+    sub uni0045 uni0306 by uni0114;
+    sub uni004F uni0304 by uni014C;
+    sub uni0065 uni0306 by uni0115;
+    sub uni006F uni0304 by uni014D;
+} ccmp;
+
+@Capitals = [
+    uni0041 uni0042 uni0043 uni0044 uni0045 uni0046 uni0047 uni0048
+    uni0049 uni004A uni004B uni004C uni004D uni004E uni004F uni0050
+    uni0051 uni0052 uni0053 uni0054 uni0055 uni0056 uni0057 uni0058
+    uni0059 uni005A uni0048.camber uni004B.strut uni0041.spanA uni0049.beam uni0058.truss uni00C0
+    uni00C0.alt uni00C1 uni00C1.alt uni00C2 uni00C2.alt uni00C3 uni00C3.alt uni00C4
+    uni00C4.alt uni00C5 uni00C5.alt uni00C7 uni00C8 uni00C9 uni00CA uni00CB
+    uni00CC uni00CC.alt uni00CD uni00CD.alt uni00CE uni00CE.alt uni00CF uni00CF.alt
+    uni00D1 uni00D2 uni00D3 uni00D4 uni00D5 uni00D6 uni00D9 uni00DA
+    uni00DB uni00DC uni00DD uni0100 uni0100.alt uni0102 uni0102.alt uni0104
+    uni0104.alt uni0106 uni0108 uni010A uni010C uni010E uni0112 uni0114
+    uni0116 uni0118 uni011A uni011C uni011E uni0120 uni0122 uni0124
+    uni0124.alt uni0128 uni0128.alt uni012A uni012A.alt uni012C uni012C.alt uni012E
+    uni012E.alt uni0130 uni0130.alt uni0134 uni0136 uni0136.alt uni0139 uni013B
+    uni013D uni0143 uni0145 uni0147 uni014C uni014E uni0150 uni0154
+    uni0156 uni0158 uni015A uni015C uni015E uni0160 uni0162 uni0164
+    uni0168 uni016A uni016C uni016E uni0170 uni0172 uni0174 uni0176
+    uni0178 uni0179 uni017B uni017D uni0218 uni021A uni1E80 uni1E82
+    uni1E84 uni1EF2 uni1EF8 uni00C6 uni0152 uni00D8 uni0141 uni1E9E
+    uni0054.bridge uni0162.bridge uni0164.bridge uni021A.bridge uni00D0 uni00DE uni0110 uni0126
+    uni01FE uni1EBC uni01D3 uni01CD uni01CD.alt uni021E uni021E.alt uni01E8
+    uni01E8.alt uni01E6
+];
+
+feature cpsp {
+    pos @Capitals <10 0 20 0>;
+} cpsp;
+
+feature kern {
+    # Automatic Code
+    lookup AccentSpacing33 {
+        pos uni0059' 0 uni0065 uni0303;
+        pos uni0054' 64 uni0079 uni0304;
+        pos uni0054' 136 uni0072 uni0307;
+        pos uni0054' 78 uni0076 uni0303;
+        pos uni0054' 20 uni007A uni0302;
+        pos uni0054' 76 uni0065 uni0303;
+        pos uni0054.bridge' 60 uni0079 uni0304;
+        pos uni0054.bridge' 152 uni0072 uni0307;
+        pos uni0054.bridge' 50 uni0076 uni0303;
+        pos uni0054.bridge' 54 uni0065 uni0303;
+    } AccentSpacing33;
+} kern;

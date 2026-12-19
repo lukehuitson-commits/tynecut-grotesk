@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni2022.nut" format="2">
+  <advance width="1048"/>
+  <outline>
+    <contour>
+      <point x="558" y="1089" type="line"/>
+      <point x="912" y="901" type="line"/>
+      <point x="912" y="500" type="line"/>
+      <point x="558" y="311" type="line"/>
+      <point x="204" y="500" type="line"/>
+      <point x="204" y="901" type="line"/>
+    </contour>
+    <contour>
+      <point x="737" y="700" type="qcurve"/>
+      <point x="737" y="736"/>
+      <point x="723" y="769" type="qcurve"/>
+      <point x="710" y="802"/>
+      <point x="684" y="827" type="qcurve"/>
+      <point x="659" y="852"/>
+      <point x="626" y="866" type="qcurve"/>
+      <point x="593" y="879"/>
+      <point x="558" y="879" type="qcurve"/>
+      <point x="522" y="879"/>
+      <point x="489" y="866" type="qcurve"/>
+      <point x="457" y="852"/>
+      <point x="431" y="827" type="qcurve"/>
+      <point x="406" y="802"/>
+      <point x="393" y="769" type="qcurve"/>
+      <point x="379" y="736"/>
+      <point x="379" y="700" type="qcurve"/>
+      <point x="379" y="665"/>
+      <point x="393" y="632" type="qcurve"/>
+      <point x="406" y="599"/>
+      <point x="431" y="574" type="qcurve"/>
+      <point x="457" y="548"/>
+      <point x="489" y="535" type="qcurve"/>
+      <point x="522" y="521"/>
+      <point x="558" y="521" type="qcurve"/>
+      <point x="593" y="521"/>
+      <point x="626" y="535" type="qcurve"/>
+      <point x="659" y="548"/>
+      <point x="684" y="574" type="qcurve"/>
+      <point x="710" y="599"/>
+      <point x="723" y="632" type="qcurve"/>
+      <point x="737" y="665"/>
+    </contour>
+  </outline>
+</glyph>
