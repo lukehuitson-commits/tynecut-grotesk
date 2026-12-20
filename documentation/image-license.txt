@@ -1,0 +1,7 @@
+The six specimen images in documentation/article/ are licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence.
+
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Artwork by Luke Huitson.
+
+The font software is licensed separately under the SIL Open Font License 1.1. See OFL.txt.
