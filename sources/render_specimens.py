@@ -42,10 +42,11 @@ def weights(font):
     for row, (sample, label, weight) in enumerate(WEIGHTS):
         sample_bounds = font.text_bounds(sample, 88, weight)
         label_bounds = font.text_bounds(label, 44, 450)
+        # Leave comparable space above ascenders and below the g descenders.
         parts.append(font.paths(sample, 88, 81 - sample_bounds[0],
-                                135 + row * 126, weight))
+                                127 + row * 126, weight))
         parts.append(font.paths(label, 44, 1839 - label_bounds[2],
-                                114 + row * 126, 450))
+                                106 + row * 126, 450))
         if row < len(WEIGHTS) - 1:
             parts.append(f'<rect x="81" y="{163 + row * 126}" '
                          'width="1758" height="4"/>')
