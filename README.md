@@ -1,6 +1,6 @@
 # Tynecut Grotesk
 
-![Tynecut Grotesk upright and italic with all seven named weights](documentation/specimen.png)
+![Tynecut Grotesk in upright Bold and Light](documentation/article/01-tynecut.png)
 
 Tynecut Grotesk is a variable Latin sans serif designed by [Luke Huitson](https://www.lukehuitson.com). It takes its cues from the bridges between Newcastle and Gateshead. The arch turns up in the crossbars of A and H. The angled ends of the stems echo the cut edges of the steelwork.
 
@@ -20,9 +20,9 @@ Install both TTFs for the full family. The WOFF2 files are for self-hosting on t
 
 ## Sharpness
 
-The Sharpness slider changes the angle of the mitre on selected strokes. Set it to 0 for square ends, 50 for a 14° cut or 100 for the full 28° cut. Look at the tops of the H and the l in High Level. The stems stay upright as the cut changes. The display drawing takes over at 15 pt, equivalent to 20 CSS pixels.
+The Sharpness slider changes the angle of the mitre on selected strokes. Set it to 0 for square ends, 50 for a 14° cut or 100 for the full 28° cut. The three As below show how the angle at the feet changes while the letter stays upright. The display drawing takes over at 15 pt, equivalent to 20 CSS pixels.
 
-![High Level set in Medium at 0°, 14° and the default 28°](documentation/mitre.png)
+![Three capital As with cuts at 0°, 14° and 28°](documentation/article/05-sharpness.png)
 
 The default numerals are proportional. Use `tnum` for aligned columns and `sups` for superscript figures. You can switch the following details independently.
 
@@ -51,7 +51,7 @@ The editable drawings and spacing rules live in [sources](sources). The base con
 
 The build uses a temporary directory and checks the 2,000-unit output against the working drawings before writing both formats. It needs no prebuilt fonts. Intermediate names in the drawing scripts refer to earlier design studies. The only family exported is Tynecut Grotesk.
 
-For the extended spacing, accents and tabular numeral tests, install HarfBuzz with its shared library and `hb-shape`, then run `bash sources/build.sh --proof`. To regenerate the two specimen images, install Node.js, `hb-view` and `rsvg-convert` and run `node documentation/specimen.mjs`.
+For the extended spacing, accents and tabular numeral tests, install HarfBuzz with its shared library and `hb-shape`, then run `bash sources/build.sh --proof`.
 
 ## Editable UFOs
 
@@ -92,3 +92,5 @@ Prepared the open-licensed family with upright and italic styles, 377 encoded ch
 ## Credits and licence
 
 Type design by Luke Huitson. This Font Software is licensed under the [SIL Open Font License, Version 1.1](OFL.txt). The [licence and FAQ](https://openfontlicense.org/) are also available online.
+
+The [six specimen images](documentation/article) are licensed separately under [CC BY-SA 4.0](documentation/image-license.txt).

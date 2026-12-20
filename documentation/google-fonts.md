@@ -2,7 +2,7 @@
 
 The intended catalogue entry is one family, **Tynecut Grotesk**, designed by Luke Huitson. The two variable TTFs cover upright and italic. Each has 430 glyphs and 377 encoded characters, including the full Google Fonts Latin Core set. The licence is [SIL OFL 1.1](../OFL.txt).
 
-[About text](article/ARTICLE.en_us.html) · [Specimen](specimen.png) · [Sharpness example](mitre.png) · [Interactive specimen](https://www.lukehuitson.com/tynecut-grotesk)
+[About text](article/ARTICLE.en_us.html) · [Specimen](article/01-tynecut.png) · [Sharpness example](article/05-sharpness.png) · [Interactive specimen](https://www.lukehuitson.com/tynecut-grotesk)
 
 ## Axis defaults
 
