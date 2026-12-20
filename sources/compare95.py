@@ -23,20 +23,38 @@ WEIGHTS=(300,400,500,600,700,800,900)
 LOCATIONS=list(product(WEIGHTS,(0,14,28),(7.5,8.25,9,9.75,10.5,11.25,12,13.5,15,16)))
 LOCATIONS += [(350,3,8.25),(450,21,9.75),(553,13,10.125),(827,26,12.75)]
 PAIRS=('Ty Ta Tc Te To Ts Tu Tr Tw Tv Th Tý Té Tõ Tŕ Tü Tà Tç '
-       'AB AD AE AF AH AI AK AL AM AN AP AR At An In Le Wi Wh My Ev Ew Ey Fo '
+       'AB AD AE AF AH AI AK AL AM AN AP AR Al Ál Aľ Ąļ At An In Le Wi Wh My Ev Ew Ey Fo '
        'Ga at te es sh he ea ad th tb tl ti to ty yn ne ig ge er MU UL LL LE ET '
-       'ry rf rw rv rn rm rs ra ri rl k. k, kw kv ky ki kn Ka Ke Kn Ko Ku Kw '
-       'ff fi fr ct tt lm di li ll lk lo ju in gh gi gr ip up op ca cu ys yi '
+       'AA AJ AS AU AX BA HA IA JA KA MA NA RA SA UA VA XA YA KE '
+       'TY KL VI KS TÝ ŤŸ ǨĹ ĶŁ VÎ VĮ VÏ ĶŚ ǨŠ '
+       'EA ÉA EÁ ĘĄ ẼǍ ĶŸ ǨÝ '
+       'ĄA ĄJ ĮA ǨǍ ĶÉ ǨẼ SÁ ŚA AĮ KU KR '
+       'Vi iv vi Vı ıv ív ìv ïv Vï Pr Pŕ Pŗ Př Cu Cú Çu Čü '
+       'ax áx ąx xi xı xí xï xį '
+       'kı kí kî kï kį ķi ǩī sk il ik Ki KI '
+       'Ex Éx Ęx Ẽx ex EX eX '
+       'Ar Ár Aŕ Aŗ Ař Ǎř Ąŗ ar aR '
+       'ST ŚT ŜȚ ȘŤ ŠŢ TS St st '
+       'MY NY MÝ MŸ ŇY ÑŶ ŃỲ ŅỸ YM YN YT ÝT ŶŢ ŸŤ ỲȚ Yt yt My Ny my ny wi ow ww '
+       'át ät ąt ǎt aţ ať aț '
+       'ry rf rw rv rn rm rs ra ri rl k. k, kw kv ky By yk Bý ký ýk xy sy Ly Sy KY XY YX Yv xý śy Lý Śy KÝ XŸ ÝX Ÿv ki kn Ka Ke Kn Ko Ku Kw '
+       'ff fi fr fl ft ll lt tl tr xt xv vr ct tt lm di li ll lk lo ju in gh gi gr ip up op ca cu ys yi '
        'I’ y’ e’ I\' y\' e\' r. t. e. y, “W “K “L ,” X2 21 £5 46 03').split()
 PAIRS+= [a+b for a,b in product('0123456789£X','0123456789')]
 PAIRS=list(dict.fromkeys(PAIRS))
-LINES=('Tynecut Grotesk','cease access Grotesk Gateshead ese','Tyne to Thames',
-       '“We’re early,” says Jo, checking the light.','ARCHWAY Newcastle & Gateshead',
+# Test line widths using neutral text and repeatable pair contexts.
+LINES=('Tynecut Grotesk','Newcastle & Gateshead',
+       'The river runs beneath the bridge.',
+       'Light falls across the steel.',
+       'NORTH BANK', 'SOUTH BANK', 'River Tyne',
+       '0123456789 m²', '“North” and “South”',
        'Tęsknię za Łodzią. Đắk Lắk. Tiếng nói.','Į\u0307\u0301 i\u0307\u0303 j\u0307\u0300',
-       'Knew every coffee. It’s perfectly dry.','Il1 Illegal ID: lI1l AI',
-       'A van, a battery, a bank and a woolly hat.','X21 £5 7.46 8.03 11:11 00:00')
+       'The bridge’s steel frame.','Il1 Illegal ID: lI1l AI',
+       'A footpath follows the riverbank.','X21 £5 7.46 8.03 11:11 00:00')
+LINES+=tuple(' '.join('H'+p+'n' for p in PAIRS[i:i+4])
+             for i in range(0,len(PAIRS),4))
 ALTS=('ss07','ss14','ss15','ss16','ss17','ss18','ss19')
-ALT_TEXT='HIKXT•A ĤĮĶŢ ŤȚ À ARCHWAY Tynecut'
+ALT_TEXT='HIKXT•A ĤĮĶŢ ŤȚ À Tynecut'
 DIGITS='0123456789'
 NUMBERS=DIGITS+' '+''.join(a+b for a,b in product(DIGITS,repeat=2))+' £11.11 £88.00 07:45 22:38 X21'
 # In a 2000-unit em a single unit is 0.007 pixels at 14px. Allow a few
@@ -171,8 +189,12 @@ def unique_pairs(path,cmap):
     pairs=set()
     with TTFont(path) as font:
         for lookup in font['GPOS'].table.LookupList.Lookup:
-            if lookup.LookupType!=2:continue
+            if lookup.LookupType not in (2,9):continue
             for sub in lookup.SubTable:
+                # A large italic GPOS can wrap pair lookups in ExtensionPos.
+                if lookup.LookupType==9:
+                    if sub.ExtensionLookupType!=2:continue
+                    sub=sub.ExtSubTable
                 if sub.Format!=1:continue
                 for first,group in zip(sub.Coverage.glyphs,sub.PairSet):
                     if first not in reverse:continue

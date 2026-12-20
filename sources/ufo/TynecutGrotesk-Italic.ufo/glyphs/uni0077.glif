@@ -11,15 +11,15 @@
       <point x="237" y="0" type="line"/>
       <point x="166" y="955" type="line"/>
       <point x="335" y="1038" type="line"/>
-      <point x="390" y="229" type="line"/>
+      <point x="386" y="207" type="line"/>
       <point x="739" y="1016" type="line"/>
       <point x="924" y="1016" type="line"/>
       <point x="1024" y="229" type="line"/>
-      <point x="1336" y="1038" type="line"/>
+      <point x="1332" y="1016" type="line"/>
       <point x="1479" y="955" type="line"/>
       <point x="1104" y="0" type="line"/>
       <point x="888" y="0" type="line"/>
-      <point x="794" y="775" type="line"/>
+      <point x="798" y="799" type="line"/>
       <point x="453" y="0" type="line"/>
     </contour>
   </outline>

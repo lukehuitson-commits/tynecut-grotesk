@@ -1,6 +1,8 @@
 """Main-master advances and optical pair deltas, in an 8000-unit em."""
 import string
 import unicodedata
+from itertools import product
+from fontTools.varLib.models import VariationModel
 from kern76 import add_lookup
 from text81 import profile, variants
 
@@ -61,16 +63,140 @@ def display_pairs(italic):
         return {**DISPLAY, 'ry':(-360,-440), 'ff':(-160,-168)}
     return DISPLAY
 
+# Adjust individual pairs independently of the base spacing. Each row runs from
+# Regular (also Light) through Bold to Black. The square Black k already
+# comes close to y, while the full mitre opens up a substantial gap.
+# Rows: display square, display cut, 10px square, 10px cut.
+OPTICAL_PAIRS={
+    'ky': ((-224,-176,0),(-336,-448,-448),(-144,-176,-8),(-232,-416,-416)),
+    'By': ((-200,-184,-136),(-304,-304,-304),(-128,-120,-96),(-192,-208,-216)),
+    'yk': ((-64,-64,-40),(-64,-64,-40),(-80,-80,-64),(-80,-80,-64)),
+    # Flat-ended diagonals nearly meet at Black, especially in italic.
+    'xy': ((-144,-96,0),(-256,-264,-240),(-96,-80,-16),(-156,-176,-160)),
+    'sy': ((-144,-136,-120),(-144,-136,-120),(-88,-88,-80),(-88,-88,-80)),
+    'Ly': ((-272,-248,-216),(-272,-240,-192),(-176,-168,-144),(-176,-152,-128)),
+    'Sy': ((-152,-128,-96),(-208,-192,-160),(-96,-80,-64),(-136,-120,-96)),
+    'KY': ((-216,-160,0),(-400,-400,-376),(-144,-128,-48),(-264,-272,-256)),
+    'XY': ((-192,-144,-24),(-320,-320,-296),(-128,-112,-48),(-208,-208,-192)),
+    'YX': ((-192,-144,-24),(-320,-320,-296),(-128,-112,-48),(-208,-208,-192)),
+    'Yv': ((-136,-120,-88),(-240,-232,-208),(-88,-80,-56),(-152,-144,-136)),
+    # Al has a wider gap in text. At 12px the optical mix is 80% text,
+    # giving an extra -128 in the 2k proof at Light and Regular.
+    'Al': ((-352,-272,-192),(-352,-272,-192),(-552,-328,-248),(-552,-328,-248)),
+    # The 15px optical position is halfway between the two
+    # masters, so Light and Regular close by 36 production units there.
+    'Cu': ((-112,-80,-48),(-112,-80,-48),(-176,-112,-64),(-176,-112,-64)),
+    # Close more on the a side. Preserve clearance where the
+    # square ends of the heavier x approach a vertical stem.
+    'ax': ((-144,-104,-48),(-192,-176,-160),(-112,-88,-48),(-144,-144,-128)),
+    'xi': ((-80,-56,-32),(-112,-104,-96),(-64,-48,-32),(-80,-80,-72)),
+    # Keep the approved 17px spacing through the optical transition.
+    # Leave a little more room at the square cut and heavier weights.
+    'at': ((-80,-72,-64),(-96,-88,-80),(-80,-72,-64),(-96,-88,-80)),
+    # Give the dot room under the upper arm of V. Keep more space in
+    # the square cuts and the heaviest weights, especially before v.
+    'Vi': ((-272,-208,-144),(-336,-288,-240),(-176,-136,-96),(-216,-184,-156)),
+    'iv': ((-144,-128,-96),(-192,-176,-144),(-96,-84,-64),(-128,-112,-96)),
+}
+
+def optical_pairs(italic=False, pairs=OPTICAL_PAIRS):
+    weights=(0,(700-350)/(900-350),1)
+    locations=[{axis:x for axis,x in zip(('wght','opsz','TCUT'),(w,o,t)) if x}
+               for o,t,w in product((0,-1),(-1,0),weights)]
+    model=VariationModel(locations)
+    for pair,rows in pairs.items():
+        # The single-storey italic a already comes closer to the bar of t.
+        divisor = 2 if italic and pair == 'at' else 1
+        deltas=model.getDeltas([n//divisor for row in rows for n in row])
+        yield pair,list(zip(model.supports,deltas))
+
+# Extra tightening at Regular display, in 2000-unit proof coordinates.
+# Both directions are independent. For example, AH already has a kern.
+CAPITAL_A = {
+    'AA':92, 'AJ':104, 'AS':52, 'AU':80, 'AX':96, 'BA':44,
+    'EA':36, 'HA':80, 'IA':80, 'JA':56, 'KA':96, 'MA':80, 'NA':80,
+    'RA':68, 'SA':40, 'UA':80, 'VA':32, 'XA':96, 'YA':32,
+}
+
+def capital_and_x_pairs():
+    # Design positions in the original normalised weight space.
+    # Regular through Black, crossed with 10, 14, 17 and 20px.
+    weights = (0, 50/550, 200/550, 350/550, 450/550, 1)
+    sizes = (-1, -.6, -.3, 0)
+    model = VariationModel([{k:v for k,v in (('wght',w),('opsz',o)) if v}
+                            for w,o in product(weights,sizes)])
+    # Taper more quickly where the feet already approach in heavier cuts.
+    close = (1, .8, .62, .4, .23, 0)
+    normal = (1, .95, .88, .8, .7, .6)
+    for pair,amount in {**CAPITAL_A, 'ax':12, 'xi':16}.items():
+        scale = close if pair in ('AA','KA','RA','AX','XA','ax','xi') else normal
+        # Keep the previous x spacing through 14px. Reach the new fit by 17px.
+        size = (0,0,1,1) if pair in ('ax','xi') else (.55,.72,.86,1)
+        values = [-4*round(amount*w*o) for w,o in product(scale,size)]
+        yield pair,list(zip(model.supports,model.getDeltas(values)))
+
+    # Keep K equally close to the straight stems of E and L. Both
+    # square Black pairs already have a correction in the original design.
+    k_stem = ((-352,-256,0),(-384,-288,-160),(-192,-144,0),(-224,-176,-96))
+    # M and N have similar right stems. Preserve the space at the top
+    # of Y in Black with square ends, particularly in italic.
+    stem_y = ((-224,-128,0),(-288,-208,-144),(-128,-80,0),(-160,-120,-80))
+    yield from optical_pairs(pairs={
+        'KE': k_stem, 'KL': k_stem,
+        'MY': stem_y, 'NY': stem_y,
+        # The upper tips of TY approach at heavy weights, especially
+        # with the alternate T. Preserve the Black spacing at every cut.
+        'TY': ((-160,-64,0),(-192,-80,0),(-96,-40,0),(-112,-48,0)),
+        # In the reverse pair the cut T starts closer to Y than the
+        # square one. Leave the alternate T clearance intact in Black.
+        'YT': ((-160,-64,0),(-128,-48,0),(-96,-40,0),(-80,-32,0)),
+        'VI': ((-224,-168,-112),(-256,-192,-144),(-128,-96,-64),(-144,-112,-80)),
+        'KS': ((-304,-240,-176),(-304,-240,-176),(-176,-144,-104),(-176,-144,-104)),
+        # Additional to the original KY kern. Keep the square Black tips
+        # where they are, with more room to tighten at the full mitre.
+        'KY': ((-128,-48,0),(-128,-96,-64),(-80,-32,0),(-80,-56,-40)),
+        # The k diagonals leave extra space before the i stem.
+        # Small text has a base kern already. Leave square Black alone.
+        'ki': ((-160,-80,0),(-224,-176,-128),(-80,-40,0),(-112,-88,-64)),
+        # Close Ex by 40 units at 16px and 48 at 20px in Regular.
+        # The bottom arm of E already approaches x in square Black.
+        'Ex': ((-192,-96,0),(-192,-128,-64),(-112,-56,0),(-112,-72,-40)),
+        # Close Ar by 40 units at 16px and 48 at 20px
+        # in Regular, tapering as the foot of A approaches the r stem.
+        'Ar': ((-192,-128,-72),(-192,-144,-96),(-112,-80,-40),(-112,-88,-56)),
+        # Keep clearance under the left end of the alternate T in Black.
+        'ST': ((-144,-96,-48),(-192,-144,-96),(-80,-56,-24),(-112,-80,-56)),
+    })
+
+
+def refine_pairs(f):
+    # Run after marks96 has composed the full alphabet, so even late
+    # additions such as Ǎ and Ǩ share these pairs and their alternates.
+    groups={}
+    for c,names in variants(f).items():
+        if c=='į':continue  # the ogonek approaches the lower arm of x or k
+        base='i' if c=='ı' else unicodedata.normalize('NFD',c)[0]
+        groups.setdefault(base,[]).extend(sorted(set(names)))
+    extra={}
+    for (a,b),terms in capital_and_x_pairs():
+        for key in product(groups[a],groups[b]):
+            extra[key]=terms
+    add_lookup(f,extra)
+
+
 def apply(f):
     # Build after the individual substitutions so Bridge T and Keel are included.
     forms=variants(f)
-    def glyphs(letter,first):
+    def glyphs(letter,first,include_i_marks=False):
         for c,names in forms.items():
             base=unicodedata.normalize('NFD',c)[0]
             if c=='ı':base='i'
             if base!=letter:continue
             if first and (c in 'ďľť' or (base=='I' and c!='I')):continue
-            if not first and (c=='ř' or (base=='i' and c not in ('i','ı'))):continue
+            if not first and c=='ř':continue
+            if not first and base=='i' and c not in ('i','ı'):
+                # The ogonek can approach the lower right arm of x.
+                if not include_i_marks or c=='į':continue
             yield from sorted(set(names))
     plans={}
     for pair,(left,right) in display_pairs(bool(f['head'].macStyle & 2)).items():
@@ -97,4 +223,15 @@ def apply(f):
         for ga in glyphs(a,True):
             for gb in glyphs(b,False):
                 tiny[ga,gb]=[(support,sign*change) for support,sign in small]
+    for (a,b),terms in optical_pairs(bool(f['head'].macStyle & 2)):
+        for ga in glyphs(a,True):
+            for gb in glyphs(b,False,include_i_marks=(a,b)==('x','i')):
+                # A decomposed accent may substitute dotless i after V.
+                # Leave space for the mark under the projecting diagonal.
+                if (a,b)==('V','i') and gb!=forms['i'][0]:continue
+                tiny[ga,gb]=terms
+    # Pr is 28 production units closer throughout the family. The bowl
+    # clears the caron here, so include ř as well as ŕ and ŗ.
+    for c in 'rŕŗř':
+        tiny[forms['P'][0],forms[c][0]]=[({},-112)]
     add_lookup(f,tiny)

@@ -83,8 +83,10 @@ See the [Google Fonts preparation notes](documentation/google-fonts.md) for the 
 
 ## Changelog
 
-**1.101 · 19 December 2026**
+**1.101 · 19–20 December 2026**
 Updated the copyright link in the desktop and web fonts. Added the reproducible specimen artwork and mapped the mitre to the Sharpness slider in both styles.
+
+Refined the spacing of 50 letter pairs and their accented forms in upright and italic. Balanced the weight of capitals, stems and joins across optical sizes and lightened the lower curve of the proportional and tabular 2. The axes and default 28° cut are unchanged.
 
 **1.100 · 19 December 2026**
 Prepared the open-licensed family with upright and italic styles, 377 encoded characters per style, proportional and tabular figures and small-size adjustments.

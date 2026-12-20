@@ -71,21 +71,21 @@
       <point x="702" y="879"/>
       <point x="670" y="879" type="qcurve"/>
       <point x="635" y="879"/>
-      <point x="569" y="866"/>
-      <point x="508" y="842"/>
-      <point x="451" y="806"/>
-      <point x="400" y="759"/>
-      <point x="356" y="700"/>
-      <point x="321" y="632"/>
-      <point x="295" y="553"/>
-      <point x="287" y="508" type="qcurve"/>
-      <point x="279" y="464"/>
-      <point x="277" y="385"/>
-      <point x="289" y="316"/>
-      <point x="313" y="258"/>
-      <point x="349" y="210"/>
-      <point x="397" y="174"/>
-      <point x="455" y="150"/>
+      <point x="567" y="870"/>
+      <point x="502" y="853"/>
+      <point x="441" y="822"/>
+      <point x="387" y="774"/>
+      <point x="345" y="710"/>
+      <point x="314" y="637"/>
+      <point x="289" y="554"/>
+      <point x="281" y="508" type="qcurve"/>
+      <point x="273" y="463"/>
+      <point x="268" y="380"/>
+      <point x="274" y="306"/>
+      <point x="294" y="243"/>
+      <point x="333" y="194"/>
+      <point x="387" y="163"/>
+      <point x="451" y="146"/>
       <point x="523" y="138"/>
     </contour>
   </outline>

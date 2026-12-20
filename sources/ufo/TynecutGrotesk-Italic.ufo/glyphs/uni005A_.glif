@@ -9,13 +9,13 @@
   <outline>
     <contour>
       <point x="-12" y="0" type="line"/>
-      <point x="17" y="164" type="line"/>
-      <point x="962" y="1229" type="line"/>
+      <point x="16" y="156" type="line"/>
+      <point x="968" y="1229" type="line"/>
       <point x="303" y="1229" type="line"/>
       <point x="212" y="1400" type="line"/>
       <point x="1210" y="1400" type="line"/>
-      <point x="1181" y="1234" type="line"/>
-      <point x="240" y="171" type="line"/>
+      <point x="1182" y="1242" type="line"/>
+      <point x="234" y="171" type="line"/>
       <point x="933" y="171" type="line"/>
       <point x="1024" y="0" type="line"/>
     </contour>

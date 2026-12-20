@@ -51,7 +51,10 @@ def variants(f):
 def ink(f,forms):
     gs=f.getGlyphSet(location=dict(wght=350,TCUT=0,opsz=10.5))
     slant=math.tan(math.radians(-f['post'].italicAngle))
-    for c in 'bdpqgrztA':
+    # The single-storey italic a is built on d before this optical pass.
+    # Give its bowl the same relief. Upright a has a different construction.
+    bowls='bdpqg'+('a' if f['post'].italicAngle else '')
+    for c in bowls+'rztA':
         for name in forms[c]:
             glyph=gs[name]._getGlyphInstance()
             pts=glyph.coordinates
@@ -89,13 +92,13 @@ def ink(f,forms):
                     move(9,40,-40)
                     move(5,16,32)
                     move(6,-16,32)
-            elif c in 'bdpqg':
+            elif c in bowls:
                 if c=='g':
                     require(glyph.endPtsOfContours==[101,150],c,'counter topology')
                     start,pole=102,114
                 else:
                     require(glyph.endPtsOfContours==[40,76],c,'counter topology')
-                    start,pole=41,(50 if c in 'dq' else 68)
+                    start,pole=41,(50 if c in 'adq' else 68)
                 axis=x(start)
                 radius=x(pole)-axis
                 for i in range(start,len(pts)):

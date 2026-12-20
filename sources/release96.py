@@ -2,7 +2,7 @@
 from pathlib import Path
 import os,shutil
 from fontTools.ttLib import TTFont
-import grid95,math96,marks96,rupee96,support96
+import grid95,master87,math96,marks96,rupee96,support96,textcolour
 from kern76 import save
 from release94 import setname
 
@@ -22,6 +22,8 @@ def prepare(f,license_file):
     support96.apply(f)
     marks96.apply(f)
     rupee96.apply(f)
+    master87.refine_pairs(f)
+    textcolour.apply(f)
     names=f['name']
     notice=license_file.read_text().splitlines()[0]
     assert notice.startswith('Copyright 2026 The Tynecut Grotesk Project Authors (')
