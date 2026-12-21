@@ -2,7 +2,7 @@
 
 ![Tynecut Grotesk in upright Bold and Light](documentation/article/01-tynecut.png)
 
-Tynecut Grotesk is a variable Latin sans serif designed by [Luke Huitson](https://www.lukehuitson.com). The bridges between Newcastle and Gateshead inspired the arched crossbars of A and H. The angled stroke ends echo the cut edges of the steelwork.
+Tynecut Grotesk is a variable Latin sans serif designed by [Luke Huitson](https://www.lukehuitson.com/tynecut-grotesk). The bridges between Newcastle and Gateshead inspired the arched crossbars of A and H. The angled stroke ends echo the cut edges of the steelwork.
 
 ![Six bridge capitals in dark green on yellow. A is Span, H is Camber, I is Beam, K is Keel, T is Bridge and X is Truss.](documentation/article/02-bridge-characters.png)
 
