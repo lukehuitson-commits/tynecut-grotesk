@@ -1041,6 +1041,8 @@
       <integer>-38</integer>
       <key>public.kern2.uni0047</key>
       <integer>-38</integer>
+      <key>public.kern2.uni0049.beam</key>
+      <integer>-80</integer>
       <key>public.kern2.uni004F</key>
       <integer>-38</integer>
       <key>public.kern2.uni0054</key>
@@ -1149,19 +1151,23 @@
       <key>public.kern2.uni0054.bridge</key>
       <integer>-82</integer>
       <key>public.kern2.uni0057</key>
-      <integer>-38</integer>
+      <integer>-94</integer>
       <key>public.kern2.uni0059</key>
       <integer>-102</integer>
       <key>public.kern2.uni00D8</key>
       <integer>-12</integer>
       <key>public.kern2.uni00FD</key>
       <integer>-52</integer>
+      <key>public.kern2.uni0175</key>
+      <integer>-68</integer>
       <key>uni0051</key>
       <integer>-12</integer>
       <key>uni0056</key>
       <integer>-56</integer>
       <key>uni006A</key>
       <integer>-66</integer>
+      <key>uni0077</key>
+      <integer>-68</integer>
       <key>uni0079</key>
       <integer>-52</integer>
       <key>uni00C6</key>
@@ -2301,7 +2307,7 @@
       <key>public.kern2.uni004C</key>
       <integer>-32</integer>
       <key>public.kern2.uni004E</key>
-      <integer>-36</integer>
+      <integer>-124</integer>
       <key>public.kern2.uni004F</key>
       <integer>-212</integer>
       <key>public.kern2.uni0053</key>
@@ -2657,6 +2663,8 @@
       <integer>-68</integer>
       <key>public.kern2.uni006B</key>
       <integer>-16</integer>
+      <key>public.kern2.uni006E</key>
+      <integer>-56</integer>
       <key>public.kern2.uni00E0</key>
       <integer>-68</integer>
       <key>public.kern2.uni00E7</key>
@@ -2697,6 +2705,8 @@
       <integer>-68</integer>
       <key>uni00EB</key>
       <integer>-68</integer>
+      <key>uni00F1</key>
+      <integer>-56</integer>
       <key>uni00F4</key>
       <integer>-68</integer>
       <key>uni00F5</key>
@@ -2723,6 +2733,8 @@
       <integer>-68</integer>
       <key>uni0135</key>
       <integer>-64</integer>
+      <key>uni0148</key>
+      <integer>-56</integer>
       <key>uni014D</key>
       <integer>-68</integer>
       <key>uni014F</key>
@@ -5088,7 +5100,7 @@
       <key>public.kern2.uni004C</key>
       <integer>-32</integer>
       <key>public.kern2.uni004E</key>
-      <integer>-36</integer>
+      <integer>-124</integer>
       <key>public.kern2.uni004F</key>
       <integer>-212</integer>
       <key>public.kern2.uni0053</key>
@@ -5749,6 +5761,8 @@
       <integer>-68</integer>
       <key>public.kern2.uni006B</key>
       <integer>-16</integer>
+      <key>public.kern2.uni006E</key>
+      <integer>-56</integer>
       <key>public.kern2.uni00E0</key>
       <integer>-68</integer>
       <key>public.kern2.uni00E7</key>
@@ -5789,6 +5803,8 @@
       <integer>-68</integer>
       <key>uni00EB</key>
       <integer>-68</integer>
+      <key>uni00F1</key>
+      <integer>-56</integer>
       <key>uni00F4</key>
       <integer>-68</integer>
       <key>uni00F5</key>
@@ -5815,6 +5831,8 @@
       <integer>-68</integer>
       <key>uni0135</key>
       <integer>-64</integer>
+      <key>uni0148</key>
+      <integer>-56</integer>
       <key>uni014D</key>
       <integer>-68</integer>
       <key>uni014F</key>

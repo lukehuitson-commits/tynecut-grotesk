@@ -118,7 +118,7 @@ CAPITAL_A = {
     'RA':68, 'SA':40, 'UA':80, 'VA':32, 'XA':96, 'YA':32,
 }
 
-def capital_and_x_pairs():
+def capital_and_x_pairs(italic=False):
     # Design positions in the original normalised weight space.
     # Regular through Black, crossed with 10, 14, 17 and 20px.
     weights = (0, 50/550, 200/550, 350/550, 450/550, 1)
@@ -164,8 +164,19 @@ def capital_and_x_pairs():
         # Close Ar by 40 units at 16px and 48 at 20px
         # in Regular, tapering as the foot of A approaches the r stem.
         'Ar': ((-192,-128,-72),(-192,-144,-96),(-112,-80,-40),(-112,-88,-56)),
-        # Keep clearance under the left end of the alternate T in Black.
-        'ST': ((-144,-96,-48),(-192,-144,-96),(-80,-56,-24),(-112,-80,-56)),
+        # Close italic ST a little more. Ease off at the square end
+        # to keep the bridge T clear of S in the heaviest weight.
+        'ST': ((-256,-176,-80),(-368,-288,-192),(-144,-104,-40),(-216,-168,-112))
+              if italic else ((-144,-96,-48),(-192,-144,-96),(-80,-56,-24),(-112,-80,-56)),
+        # Close the space between the diagonal and the following stem.
+        # The square Y comes closer to N at the top, especially in Black.
+        'YN': ((-288,-192,-64),(-352,-288,-192),(-176,-112,-40),(-208,-176,-112)),
+        'yn': ((-192,-144,-48),(-224,-176,-80),(-112,-88,-32),(-136,-104,-48)),
+        # SW already has a base pair. Lowercase w has an angled entry.
+        'SW': ((-224,-192,-144),(-224,-192,-144),(-136,-112,-88),(-136,-112,-88)),
+        'Sw': ((-192,-144,-80),(-272,-224,-160),(-112,-88,-48),(-160,-136,-96)),
+        # The leg of R approaches the lower bar of the beam I at square cuts.
+        ('R','I.beam'): ((-256,-176,-80),(-320,-272,-208),(-152,-104,-48),(-192,-160,-128)),
     })
 
 
@@ -177,8 +188,11 @@ def refine_pairs(f):
         if c=='į':continue  # the ogonek approaches the lower arm of x or k
         base='i' if c=='ı' else unicodedata.normalize('NFD',c)[0]
         groups.setdefault(base,[]).extend(sorted(set(names)))
+        if base=='I':
+            # Only ss14 substitutes these forms. Leave the default I alone.
+            groups.setdefault('I.beam',[]).extend(names[1:])
     extra={}
-    for (a,b),terms in capital_and_x_pairs():
+    for (a,b),terms in capital_and_x_pairs(italic=bool(f['head'].macStyle & 2)):
         for key in product(groups[a],groups[b]):
             extra[key]=terms
     add_lookup(f,extra)
