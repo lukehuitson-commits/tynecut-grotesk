@@ -199,7 +199,7 @@ def display_joins(font, lean):
     cmap = font.getBestCmap()
     drawings = [(c, cmap[ord(c)], spec) for c, spec in offsets.items()]
     # Tabular figures are independent outlines centred in a fixed cell.
-    # Retain the separately weighted drawing of the superscript.
+    # The superscript has its own weight compensation and fit below.
     drawings.append(('2', cmap[ord('2')] + '.tnum', offsets['2']))
     for char, name, (count, shifts) in drawings:
         coords = font['glyf'][name].coordinates
@@ -266,6 +266,41 @@ def display_joins(font, lean):
                     support = dict(zone, wght=((700 - 350) / (900 - 350), 1, 1))
                     font['gvar'].variations[name].append(TupleVariation(
                         support, [(sign * dx, sign * dy) for dx, dy in delta]))
+
+
+def refine_superior_two(font):
+    # Unicode ² and sups use the same separately weighted drawing.
+    # Fit the inner sweep in source units, preserving the entry tangent,
+    # the bar height and the sidebearings. Italic uses the same x shifts.
+    name = font.getBestCmap()[0x00B2]
+    coords = font['glyf'][name].coordinates
+    assert len(coords) == 77
+    medium, bold = 50 / 550, 350 / 550
+    # Light through Black. The last value adjusts where the curve meets
+    # the thinner bar at the smallest optical size.
+    rows = (
+        ((-1, -1, 0), (-20, -49, -79, -102, -114, -113, -106, -104), 2),
+        (None, (-16, -37, -59, -78, -91, -95, -96, -98), -4),
+        ((0, medium, bold), (-9, -21, -35, -47, -60, -68, -75, -81), -9),
+        ((medium, bold, 1), (5, 10, 14, 20, 19, 13, -2, -17), -27),
+        ((bold, 1, 1), (13, 31, 49, 67, 76, 77, 62, 44), -40),
+    )
+    _, default, default_tip = rows[1]
+    changes = font['gvar'].variations[name]
+    for i, dx in enumerate(default, 67):
+        x, y = coords[i]
+        coords[i] = x + dx, y
+    for weight, values, tip in rows:
+        region = {}
+        if weight is not None:
+            region = dict(wght=weight)
+            delta = [(0, 0)] * (len(coords) + 4)
+            delta[67:75] = [(dx - base, 0) for dx, base in zip(values, default)]
+            changes.append(TupleVariation(region, delta))
+            tip -= default_tip
+        delta = [(0, 0)] * (len(coords) + 4)
+        delta[74] = tip, 0
+        changes.append(TupleVariation(dict(region, opsz=(-1, -1, 0)), delta))
 
 
 def refine_r_shoulder(font, lean):
@@ -346,4 +381,5 @@ def apply(font):
                         append(dict(region, TCUT=tent),
                                [(u-x, v-y) for (u,v),(x,y) in zip(target, base)])
     display_joins(font, lean)
+    refine_superior_two(font)
     refine_r_shoulder(font, lean)

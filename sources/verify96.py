@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 import numpy as np
 from fontTools.ttLib import TTFont
+from fontTools.pens.basePen import decomposeQuadraticSegment
 from fontTools.varLib.models import supportScalar
 from verify79 import parity
 from family90 import data_row, support_key
@@ -28,11 +29,40 @@ def values(f,n,axes):
         else:factors=(factors[:,None,:]*projection[None,:,:]).reshape(-1,len(vs))
     return base+np.einsum('ik,kj->ij',factors,tensor)
 
+def verify_superior_two(font):
+    # The superscript has a separate drawing. Matching Unicode and sups
+    # alone cannot catch swelling where the diagonal turns into the foot.
+    def sample(points, start, end):
+        t = np.linspace(0, 1, 33)[:, None]
+        a = points[start]
+        arc = []
+        for b, c in decomposeQuadraticSegment(points[start+1:end+1].tolist()):
+            b, c = np.asarray(b), np.asarray(c)
+            arc.append((1-t)**2 * a + 2*t*(1-t) * b + t**2 * c)
+            a = c
+        return np.vstack(arc)
+
+    glyph = font.getBestCmap()[0x00B2]
+    for w in range(300, 901, 100):
+        for size in (7.5, 12, 15):
+            loc = dict(wght=w, opsz=size)
+            g = font.getGlyphSet(location=loc)[glyph]._getGlyphInstance()
+            points = np.asarray(g.coordinates, dtype=float)
+            assert len(points) == 77 and all(g.flags[i] & 1 for i in (1, 10, 19, 65, 74))
+            outer = np.vstack([sample(points, 1, 10), sample(points, 10, 19)])
+            inner = sample(points, 65, 74)[::4]
+            distance = inner[:, None, :] - outer[None, :, :]
+            widths = np.sqrt(np.min(np.sum(distance**2, axis=2), axis=1))
+            # Allow for italic shear and rounding on the production grid.
+            assert np.ptp(widths) < 4, (glyph, loc, widths.min(), widths.max())
+
+
 def verify(reference,folder,name):
     old=find(reference,name)
     new=find(folder,name)
     with TTFont(old) as f,TTFont(new) as g,TTFont(new.with_suffix('.woff2')) as web:
         parity(g,web)
+        verify_superior_two(g)
         assert f['head'].unitsPerEm==8000 and g['head'].unitsPerEm==2000
         assert f.getGlyphOrder()==g.getGlyphOrder() and len(g.getGlyphOrder())==430
         assert f.getBestCmap()==g.getBestCmap() and len(g.getBestCmap())==377
