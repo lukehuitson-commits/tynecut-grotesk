@@ -177,6 +177,9 @@ def capital_and_x_pairs(italic=False):
         'Sw': ((-192,-144,-80),(-272,-224,-160),(-112,-88,-48),(-160,-136,-96)),
         # The leg of R approaches the lower bar of the beam I at square cuts.
         ('R','I.beam'): ((-256,-176,-80),(-320,-272,-208),(-152,-104,-48),(-192,-160,-128)),
+        # The diagonal of A leaves room beside the stem of f. Both A
+        # designs share the same foot, which sits closer at square cuts.
+        'Af': ((-288,-224,-160),(-352,-288,-224),(-176,-136,-96),(-224,-176,-136)),
     })
 
 
