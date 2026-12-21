@@ -86,7 +86,7 @@ See the [Google Fonts preparation notes](documentation/google-fonts.md) for the 
 **1.101 · 19–21 December 2026**
 Updated the copyright link in the desktop and web fonts. Added the reproducible specimen artwork and mapped the mitre to the Sharpness slider in both styles.
 
-Refined the spacing of 56 letter pairs and their accented forms in upright and italic, including YN, yn, Sw, SW, Af and R before the alternate beam I. Tightened ST further in italic. Balanced the weight of capitals, stems and joins across optical sizes and lightened the lower curve of the proportional and tabular 2. The axes and default 28° cut are unchanged.
+Refined the spacing of 64 letter pairs and their accented forms across the family. Tightened YN, yn, Sw, SW, Af, An, Am, RO, ST and R before the alternate beam I in both styles. Opened ta in upright. In italic, tightened Ra, es and as, and opened ry in lighter display weights. Rounded the lower inner curve of G in lighter display weights. Balanced the weight of capitals, stems and joins across optical sizes and lightened the lower curve of the proportional and tabular 2. The axes and default 28° cut are unchanged.
 
 **1.100 · 19 December 2026**
 Prepared the open-licensed family with upright and italic styles, 377 encoded characters per style, proportional and tabular figures and small-size adjustments.

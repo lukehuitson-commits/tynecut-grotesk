@@ -29,7 +29,7 @@ DISPLAY_LEFT={'p':40}
 # 10px only. Figures are keyed by encoded glyphs, never by tabular or
 # superscript alternates. Do not tighten 43, 44, 45 or the decimal point.
 TINY={
-    'Kn':-224, 'rf':-64, 'Wh':-112, 'My':-80, 'An':-88, 'Le':-64,
+    'Kn':-224, 'rf':-64, 'Wh':-112, 'My':-80, 'Le':-64,
     '01':-88, '11':-72, '21':-208, '31':-72, '41':-152,
     '51':-144, '61':-88, '71':-64, '81':-96, '91':-88,
     '13':-48, '14':-64, '17':-72, '46':-104
@@ -141,7 +141,15 @@ def capital_and_x_pairs(italic=False):
     # M and N have similar right stems. Preserve the space at the top
     # of Y in Black with square ends, particularly in italic.
     stem_y = ((-224,-128,0),(-288,-208,-144),(-128,-80,0),(-160,-120,-80))
+    # The entry stems of r, n and m sit at the same distance from A.
+    # This profile includes the 10px fit, replacing the old An exception.
+    a_stem = ((-192,-128,-72),(-192,-144,-96),(-112,-80,-40),(-112,-88,-56))
+    # The round O recedes beside the leg of R. These edges are unchanged
+    # by Sharpness. Keep more space in text and allow for the italic lean.
+    ro_display = (-128,-144,-160) if italic else (-176,-192,-208)
+    ro_text = (-64,-72,-88) if italic else (-104,-112,-128)
     yield from optical_pairs(pairs={
+        'RO': (ro_display,ro_display,ro_text,ro_text),
         'KE': k_stem, 'KL': k_stem,
         'MY': stem_y, 'NY': stem_y,
         # The upper tips of TY approach at heavy weights, especially
@@ -161,13 +169,10 @@ def capital_and_x_pairs(italic=False):
         # Close Ex by 40 units at 16px and 48 at 20px in Regular.
         # The bottom arm of E already approaches x in square Black.
         'Ex': ((-192,-96,0),(-192,-128,-64),(-112,-56,0),(-112,-72,-40)),
-        # Close Ar by 40 units at 16px and 48 at 20px
-        # in Regular, tapering as the foot of A approaches the r stem.
-        'Ar': ((-192,-128,-72),(-192,-144,-96),(-112,-80,-40),(-112,-88,-56)),
-        # Close italic ST a little more. Ease off at the square end
-        # to keep the bridge T clear of S in the heaviest weight.
-        'ST': ((-256,-176,-80),(-368,-288,-192),(-144,-104,-40),(-216,-168,-112))
-              if italic else ((-144,-96,-48),(-192,-144,-96),(-80,-56,-24),(-112,-80,-56)),
+        'Ar': a_stem, 'An': a_stem, 'Am': a_stem,
+        # Both styles use the same correction. Ease off at the square
+        # end to keep the bridge T clear of S in the heaviest weight.
+        'ST': ((-256,-176,-80),(-368,-288,-192),(-144,-104,-40),(-216,-168,-112)),
         # Close the space between the diagonal and the following stem.
         # The square Y comes closer to N at the top, especially in Black.
         'YN': ((-288,-192,-64),(-352,-288,-192),(-176,-112,-40),(-208,-176,-112)),
@@ -181,6 +186,29 @@ def capital_and_x_pairs(italic=False):
         # designs share the same foot, which sits closer at square cuts.
         'Af': ((-288,-224,-160),(-352,-288,-224),(-176,-136,-96),(-224,-176,-136)),
     })
+    if italic:
+        # The r shoulder sits close to y in lighter display weights.
+        # Add 28 production units in Regular and 24 in Medium, fading
+        # to zero by Bold. Keep the separate text spacing through 14px.
+        yield 'ry', [(zone,112*sign) for zone,sign in display_profile()]
+        # Fit the diagonal leg of R against the single-storey a.
+        # Neither facing edge moves with the cut angle.
+        ra_display, ra_text = (-256,-208,-160), (-152,-120,-96)
+        # Italic e and single-storey a leave extra white before s.
+        # Keep the display fit at every weight and ease it for small text.
+        es_display, es_text = (-112,)*3, (-64,)*3
+        as_display, as_text = (-80,)*3, (-48,)*3
+        yield from optical_pairs(pairs={
+            'Ra': (ra_display,ra_display,ra_text,ra_text),
+            'es': (es_display,es_display,es_text,es_text),
+            'as': (as_display,as_display,as_text,as_text),
+        })
+    else:
+        # Open the gap between the crossbar of t and the double-storey a.
+        # The single-storey italic a has a different approach to the bar.
+        yield from optical_pairs(pairs={
+            'ta': ((64,64,32),(64,80,64),(40,40,24),(40,48,40)),
+        })
 
 
 def refine_pairs(f):

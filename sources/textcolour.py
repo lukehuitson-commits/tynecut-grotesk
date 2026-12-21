@@ -159,6 +159,12 @@ def display_joins(font, lean):
         a[24 + j], a[48 - j] = (-x, y), (x, y)
     offsets = {
         'A': (49, a),
+        # Round the inside of G between the bottom pole (68) and the
+        # underside of the bar (80). Both endpoints stay fixed. The first
+        # handle moves horizontally, preserving the tangent at the base.
+        'G': (92, {69: (4, 0), 70: (6, -1), 71: (8, -2), 72: (8, -4),
+                   73: (9, -6), 74: (9, -7), 75: (8, -8), 76: (7, -8),
+                   77: (6, -8), 78: (4, -6), 79: (2, -4)}),
         # Ease both edges of the lower sweep without changing the crown,
         # base thickness, mitre or the tangent at the inside corner.
         '2': (77, {1: (0, -6), 2: (0, -6), 3: (1, -6), 4: (2, -6),
@@ -188,7 +194,7 @@ def display_joins(font, lean):
     for char in 'bdqg':
         offsets[char] = display_bowl(char)
     # The default is the display drawing. Cancel its adjustment at the
-    # two text masters and by Bold. Use a gentler correction at Light.
+    # two text masters and by Bold. Most changes are gentler at Light.
     display = list(display_profile())
     cmap = font.getBestCmap()
     drawings = [(c, cmap[ord(c)], spec) for c, spec in offsets.items()]
@@ -213,6 +219,10 @@ def display_joins(font, lean):
             row, square = bar(28), bar(0)
         # Preserve the Light display drawings of 2, Z, v, w, x and the bowls.
         reduction = 1. if char in '2Zvwxbdpqg' else .45
+        if char == 'G':
+            # The diagonal of the lower bowl is about 15 units heavier
+            # than the base at Light, compared with 11 at Regular.
+            reduction = -1 / 3
         regions = display + [(dict(zone, wght=(-1, -1, 0)), -reduction * sign)
                              for zone, sign in display if 'wght' not in zone]
         for region, scale in regions:
