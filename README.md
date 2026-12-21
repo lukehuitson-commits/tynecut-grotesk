@@ -2,13 +2,19 @@
 
 ![Tynecut Grotesk in upright Bold and Light](documentation/article/01-tynecut.png)
 
-Tynecut Grotesk is a variable Latin sans serif designed by [Luke Huitson](https://www.lukehuitson.com). It takes its cues from the bridges between Newcastle and Gateshead. The arch turns up in the crossbars of A and H. The angled ends of the stems echo the cut edges of the steelwork.
+Tynecut Grotesk is a variable Latin sans serif designed by [Luke Huitson](https://www.lukehuitson.com). The bridges between Newcastle and Gateshead inspired the arched crossbars of A and H. The angled stroke ends echo the cut edges of the steelwork.
+
+![Six bridge capitals in dark green on yellow. A is Span, H is Camber, I is Beam, K is Keel, T is Bridge and X is Truss.](documentation/article/02-bridge-characters.png)
+
+**[Try Tynecut Grotesk in the interactive specimen ↗](https://www.lukehuitson.com/tynecut-grotesk?sample=GATESHEAD&weight=700&angle=28)**
+
+The arched A and H are standard. The I, K, T and X shown above are stylistic alternates.
 
 The upright and italic share seven named weights. The italic has a single-storey a. At small sizes the joints open up and a short foot appears on the lowercase l to help distinguish it in a line of text.
 
 ## Using the fonts
 
-[Desktop fonts](fonts/ttf) · [Web fonts](fonts/woff2) · [Interactive specimen](https://www.lukehuitson.com/tynecut-grotesk)
+[Desktop fonts](fonts/ttf) · [Web fonts](fonts/woff2)
 
 Install both TTFs for the full family. The WOFF2 files are for self-hosting on the web. Each style has three axes.
 
