@@ -160,7 +160,7 @@ def capital_and_x_pairs(italic=False):
     normal = (1, .95, .88, .8, .7, .6)
     for pair,amount in {**CAPITAL_A, 'ax':12, 'xi':16}.items():
         scale = close if pair in ('AA','KA','RA','AX','XA','ax','xi') else normal
-        # Keep the previous x spacing through 14px. Reach the new fit by 17px.
+        # The original ax and xi adjustments reach full strength at 17px.
         size = (0,0,1,1) if pair in ('ax','xi') else (.55,.72,.86,1)
         values = [-4*round(amount*w*o) for w,o in product(scale,size)]
         if pair == 'MA' and italic:
@@ -230,6 +230,53 @@ def capital_and_x_pairs(italic=False):
         # designs share the same foot, which sits closer at square cuts.
         'Af': ((-288,-224,-160),(-352,-288,-224),(-176,-136,-96),(-224,-176,-136)),
     })
+    # The leg of italic R leaves more space beside S. The facing edges
+    # are independent of the cut angle in both styles.
+    if italic:
+        rs_display, rs_text = (-256,-256,-192), (-144,-128,-96)
+    else:
+        rs_display, rs_text = (-256,-224,-192), (-144,-128,-112)
+    for pair, terms in optical_pairs(pairs={
+        'RS': (rs_display, rs_display, rs_text, rs_text),
+    }):
+        if not italic:
+            # Keep the upright fit through SemiBold and in text up to
+            # 14px. Close by another 32 production units at Bold display,
+            # tapering to 16 in Black.
+            semibold, bold, _, black = weights[2:]
+            for support, amount in (((semibold, bold, black), 32),
+                                    ((bold, black, black), 16)):
+                terms.append((dict(wght=support), -4 * amount))
+                for zone, sign in profile():
+                    if 'wght' not in zone:
+                        terms.append((dict(zone, wght=support), 4 * amount * sign))
+        yield pair, terms
+
+    # The lower-case t has its own fit after capital S. Its crossbar
+    # projects further towards the S at high weights with a full cut.
+    yield from optical_pairs(pairs={
+        'St': ((-224,-160,-112),(-240,-104,-32),(-96,-72,-48),(-104,-48,-16)),
+    })
+    # Proportional figures only. Values here are the extra tightening in
+    # production units at Light/Regular, Bold and Black. Leave fixed cells
+    # and superscripts alone. Keep more room at small optical sizes.
+    figures = {
+        '20': (40,28,20), '23': (60,36,20), '25': (40,24,12),
+        '26': (48,36,28), '27': (44,22,8),  '28': (68,46,32),
+        '29': (18,12,8),
+    }
+    # The slant and the cut end of the 7 leave extra space beside the 6.
+    flat = (96,60,36) if italic else (88,52,32)
+    cut = (112,80,56) if italic else (100,72,52)
+
+    def figure_rows(square, angled):
+        return tuple(tuple(-4 * round(n * scale) for n in row)
+                     for scale in (1, 1/3) for row in (square, angled))
+
+    yield from optical_pairs(pairs={
+        **{pair: figure_rows(row, row) for pair,row in figures.items()},
+        '67': figure_rows(flat, cut),
+    })
     if italic:
         # The r shoulder sits close to y in lighter display weights.
         # Add 28 production units in Regular and 24 in Medium, fading
@@ -248,6 +295,10 @@ def capital_and_x_pairs(italic=False):
             'as': (as_display,as_display,as_text,as_text),
         })
     else:
+        # Open the upright shoulder by 40 production units in Light and
+        # Regular display. Preserve the text fit through 14px and all
+        # sizes at Bold and above, where ry already matches rv.
+        yield 'ry', [(zone,160*sign) for zone,sign in display_profile()]
         # Match the angled crossbar gaps of ff and tt in heavy uprights.
         # Leave the original fit through SemiBold. The gap difference is
         # independent of optical size and cut, with ExtraBold halfway
@@ -276,8 +327,6 @@ def capital_and_x_pairs(italic=False):
         # The open sides of proportional 92 leave a wide gap at display
         # sizes. Ease the correction in text and leave fixed cells alone.
         figures_display, figures_text = (-192,) * 3, (-64,) * 3
-        # Neither facing edge of RS changes with the cut angle.
-        rs_display, rs_text = (-256,-224,-192), (-144,-128,-112)
         # The bowl of G recedes beside A at both cuts. Tighten by 90
         # production units at display sizes and by 50 in the smallest text.
         ga_display, ga_text = (-360,) * 3, (-200,) * 3
@@ -285,10 +334,33 @@ def capital_and_x_pairs(italic=False):
         # The single-storey italic a has a different approach to the bar.
         yield from optical_pairs(pairs={
             '92': (figures_display,figures_display,figures_text,figures_text),
-            'RS': (rs_display,rs_display,rs_text,rs_text),
             'GA': (ga_display,ga_display,ga_text,ga_text),
             'ta': ((64,64,32),(64,80,64),(40,40,24),(40,48,40)),
         })
+
+
+def x_spacing():
+    # Additional tightening in 2k units at square and full cuts. The two
+    # sides of i start with different spacing. Retain the close fit of
+    # lx, rx and xt and leave the sidebearings alone.
+    text = {
+        'ix': (64, 80), 'xi': (48, 64), 'xl': (56, 72),
+        'sx': (36, 36), 'xs': (48, 48), 'xx': (24, 56),
+        **dict.fromkeys(('x' + c for c in 'bhkmnpru'), (36, 52)),
+        **dict.fromkeys((c + 'x' for c in 'dghmnqu'), (36, 52)),
+    }
+    display = {'ix': (56, 68), 'xi': (16, 28)}
+    for pair, small in text.items():
+        terms = []
+        for family, (flat, cut) in ((profile, small),
+                                   (display_profile, display.get(pair, (0, 0)))):
+            if not (flat or cut):
+                continue
+            for zone, sign in family():
+                terms.append((zone, -4 * cut * sign))
+                if flat != cut:
+                    terms.append((dict(zone, TCUT=(-1, -1, 0)), 4 * (cut - flat) * sign))
+        yield pair, terms
 
 
 def refine_pairs(f):
@@ -306,6 +378,13 @@ def refine_pairs(f):
     for (a,b),terms in capital_and_x_pairs(italic=bool(f['head'].macStyle & 2)):
         for key in product(groups[a],groups[b]):
             extra[key]=terms
+    for (a, b), terms in x_spacing():
+        for key in product(sorted(set(groups[a])), sorted(set(groups[b]))):
+            # xi already has a default advance. Combine the two constants
+            # because a positioning record can only store one base value.
+            combined = extra.get(key, []) + terms
+            base = sum(value for zone, value in combined if not zone)
+            extra[key] = [({}, base)] + [(zone, value) for zone, value in combined if zone]
     add_lookup(f,extra)
 
 

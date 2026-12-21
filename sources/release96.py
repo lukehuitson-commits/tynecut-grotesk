@@ -4,6 +4,7 @@ import os,shutil
 from fontTools.ttLib import TTFont
 import grid95,master87,math96,marks96,rupee96,support96,textcolour
 from kern76 import save
+from family90 import append_rows, data_row, support_key
 from release94 import setname
 
 HERE=Path(__file__).resolve().parent
@@ -14,6 +15,27 @@ VERSION = '1.101'
 VENDOR='LHUI'  # Luke Huitson. Working identifier, unregistered.
 STAMP=1797638400+2082844800 # 19 December 2026 UTC, OpenType epoch
 
+def display_space(f):
+    # A 0.012 em reduction in display, shared by regular and no-break
+    # spaces. Compensate at the existing optical peaks so the advance
+    # stays unchanged through 10.5pt and eases into the new fit by 15pt.
+    space = f.getBestCmap()[32]
+    assert f.getBestCmap()[160] == space
+    width, bearing = f['hmtx'][space]
+    amount = 96  # 24 units on the production grid
+    f['hmtx'][space] = width - amount, bearing
+    advances = f['HVAR'].table.AdvWidthMap.mapping
+    row = data_row(f, 'HVAR', advances[space])
+    for variation in f['gvar'].variations[space]:
+        assert set(variation.axes) == {'opsz'}
+        peak = variation.axes['opsz'][1]
+        relief = round(amount * min(1, -peak / .6))
+        dx, dy = variation.coordinates[-3]
+        variation.coordinates[-3] = dx + relief, dy
+        row[support_key(variation.axes)] += relief
+    advances.update(append_rows(f, 'HVAR', {space: row}))
+
+
 def prepare(f,license_file):
     f.ensureDecompiled()
     old=f.getGlyphOrder()[:]
@@ -23,6 +45,7 @@ def prepare(f,license_file):
     marks96.apply(f)
     rupee96.apply(f)
     master87.refine_pairs(f)
+    display_space(f)
     textcolour.apply(f)
     names=f['name']
     notice=license_file.read_text().splitlines()[0]

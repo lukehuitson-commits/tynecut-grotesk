@@ -326,6 +326,20 @@ def refine_r_shoulder(font, lean):
             font['gvar'].variations[name].append(TupleVariation(region, delta))
 
 
+def refine_text_x(font, lean):
+    # Inset the four inside corners equally at the two text masters.
+    # Keep the ends, advance and display drawing fixed. Follow the italic
+    # slope when shifting the top and bottom corners vertically.
+    name = font.getBestCmap()[ord('x')]
+    assert len(font['glyf'][name].coordinates) == 12
+    row = [(0, 0)] * 16
+    for i, dx, dy in ((1, 8, 0), (4, 0, -14), (7, -8, 0), (10, 0, 14)):
+        row[i] = (round(4 * (dx + lean * dy)), 4 * dy)
+    for zone, sign in profile():
+        values = [(x * sign, y * sign) for x, y in row]
+        font['gvar'].variations[name].append(TupleVariation(zone, values))
+
+
 def apply(font):
     assert font['head'].unitsPerEm == 8000
     assert all(c in RELIEF for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
@@ -381,5 +395,6 @@ def apply(font):
                         append(dict(region, TCUT=tent),
                                [(u-x, v-y) for (u,v),(x,y) in zip(target, base)])
     display_joins(font, lean)
+    refine_text_x(font, lean)
     refine_superior_two(font)
     refine_r_shoulder(font, lean)

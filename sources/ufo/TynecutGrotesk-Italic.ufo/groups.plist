@@ -196,11 +196,6 @@
       <string>uni0109</string>
       <string>uni010B</string>
     </array>
-    <key>public.kern1.uni0064</key>
-    <array>
-      <string>uni0064</string>
-      <string>uni0111</string>
-    </array>
     <key>public.kern1.uni0065</key>
     <array>
       <string>uni0065</string>
@@ -225,7 +220,6 @@
       <string>uni0068</string>
       <string>uni006D</string>
       <string>uni0125</string>
-      <string>uni0127</string>
       <string>uni021F</string>
     </array>
     <key>public.kern1.uni006B</key>
@@ -590,12 +584,6 @@
       <string>uni0105</string>
       <string>uni01CE</string>
     </array>
-    <key>public.kern2.uni0062</key>
-    <array>
-      <string>uni0062</string>
-      <string>uni00F0</string>
-      <string>uni00FE</string>
-    </array>
     <key>public.kern2.uni0063</key>
     <array>
       <string>uni0063</string>
@@ -628,7 +616,6 @@
     <array>
       <string>uni0068</string>
       <string>uni0125</string>
-      <string>uni0127</string>
       <string>uni021F</string>
     </array>
     <key>public.kern2.uni006B</key>
@@ -707,6 +694,11 @@
     <array>
       <string>uni00D8</string>
       <string>uni01FE</string>
+    </array>
+    <key>public.kern2.uni00F0</key>
+    <array>
+      <string>uni00F0</string>
+      <string>uni00FE</string>
     </array>
     <key>public.kern2.uni00F2</key>
     <array>
