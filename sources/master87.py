@@ -118,6 +118,36 @@ CAPITAL_A = {
     'RA':68, 'SA':40, 'UA':80, 'VA':32, 'XA':96, 'YA':32,
 }
 
+def italic_ma_rt(weights, sizes, base_ma):
+    # Include Light explicitly. The incoming MA grid starts at Regular,
+    # whose original adjustment also applies to Light.
+    weights = (-1,) + weights
+    base_ma = base_ma[:len(sizes)] + base_ma
+    locations = [{k:v for k,v in zip(('TCUT','wght','opsz'), loc) if v}
+                 for loc in product((-1,0), weights, sizes)]
+    model = VariationModel(locations)
+
+    # Extra MA tightening to match AR at the nearest edges, in 2k units.
+    # Rows are the square and 28-degree cuts at 10, 14 and 20px.
+    # Columns run Light through Black. Interpolate the 17px position.
+    rows = (
+        ((27,31,39,45,51,52,54), (31,37,42,46,51,52,50), (37,44,46,48,50,47,46)),
+        ((33,39,47,55,65,72,80), (41,46,50,58,67,73,78), (48,56,58,64,70,74,79)),
+    )
+    ma = []
+    for cut in rows:
+        extra = [n for a,b,c in zip(*cut) for n in (a,b,(b+c)/2,c)]
+        ma.extend(v - 4*n for v,n in zip(base_ma,extra))
+    yield 'MA', list(zip(model.supports,model.getDeltas(ma)))
+
+    # The top of the square T sits closer to the bowl of R. Reduce the
+    # display correction in small text, as for the other capital pairs.
+    rt = [-4*round(n*scale) for row in ((72,68,64,60,54,49,44),
+                                       (92,90,87,84,81,78,76))
+          for n in row for scale in (.55,.72,.86,1)]
+    yield 'RT', list(zip(model.supports,model.getDeltas(rt)))
+
+
 def capital_and_x_pairs(italic=False):
     # Design positions in the original normalised weight space.
     # Regular through Black, crossed with 10, 14, 17 and 20px.
@@ -133,7 +163,21 @@ def capital_and_x_pairs(italic=False):
         # Keep the previous x spacing through 14px. Reach the new fit by 17px.
         size = (0,0,1,1) if pair in ('ax','xi') else (.55,.72,.86,1)
         values = [-4*round(amount*w*o) for w,o in product(scale,size)]
-        yield pair,list(zip(model.supports,model.getDeltas(values)))
+        if pair == 'MA' and italic:
+            yield from italic_ma_rt(weights, sizes, values)
+        elif pair == 'RA' and not italic:
+            # Add to the original RA kern. The square feet need 24 more
+            # units of clearance than the cut feet at display sizes.
+            extra = (40, 38, 35, 32, 28, 24)
+            full = [v - 4*round(d*o) for v,(d,o) in zip(values,product(extra,size))]
+            flat = [v - 4*round((d-24)*o) for v,(d,o) in zip(values,product(extra,size))]
+            terms = list(zip(model.supports,model.getDeltas(full)))
+            relief = model.getDeltas([a-b for a,b in zip(flat,full)])
+            terms.extend((dict(zone,TCUT=(-1,-1,0)),d)
+                         for zone,d in zip(model.supports,relief) if d)
+            yield pair,terms
+        else:
+            yield pair,list(zip(model.supports,model.getDeltas(values)))
 
     # Keep K equally close to the straight stems of E and L. Both
     # square Black pairs already have a correction in the original design.
@@ -204,9 +248,45 @@ def capital_and_x_pairs(italic=False):
             'as': (as_display,as_display,as_text,as_text),
         })
     else:
+        # Match the angled crossbar gaps of ff and tt in heavy uprights.
+        # Leave the original fit through SemiBold. The gap difference is
+        # independent of optical size and cut, with ExtraBold halfway
+        # between the Bold and Black corrections (24, 29, 34 in 2k units).
+        semibold, bold, _, black = weights[2:]
+        yield 'ff', [({'wght': (semibold, bold, black)}, -4 * 24),
+                     ({'wght': (bold, black, black)}, -4 * 34)]
+        # Match the entry of p to n and m after A. Account for the
+        # extra left bearing on p in lighter display weights and the
+        # smaller gap in the text drawings.
+        ap_text = ((-88,-68,-28), (-88,-76,-44))
+        for pair, terms in optical_pairs(pairs={'Ap': (*a_stem[:2], *ap_text)}):
+            # A lookup has one base advance. Combine both default deltas
+            # before adding the variation terms for the left bearing.
+            base = sum(value for zone, value in terms if not zone)
+            adjusted = [({}, base - DISPLAY_LEFT['p'])]
+            adjusted.extend((zone, value) for zone, value in terms if zone)
+            adjusted.extend((zone, -DISPLAY_LEFT['p'] * sign)
+                            for zone, sign in display_profile() if zone)
+            yield pair, adjusted
+        # The square end of the t bar sits closer to the curve of s.
+        # Keep more room at small sizes at both ends of the cut axis.
+        yield from optical_pairs(pairs={
+            'st': ((-64,)*3, (-144,)*3, (-36,)*3, (-80,)*3),
+        })
+        # The open sides of proportional 92 leave a wide gap at display
+        # sizes. Ease the correction in text and leave fixed cells alone.
+        figures_display, figures_text = (-192,) * 3, (-64,) * 3
+        # Neither facing edge of RS changes with the cut angle.
+        rs_display, rs_text = (-256,-224,-192), (-144,-128,-112)
+        # The bowl of G recedes beside A at both cuts. Tighten by 90
+        # production units at display sizes and by 50 in the smallest text.
+        ga_display, ga_text = (-360,) * 3, (-200,) * 3
         # Open the gap between the crossbar of t and the double-storey a.
         # The single-storey italic a has a different approach to the bar.
         yield from optical_pairs(pairs={
+            '92': (figures_display,figures_display,figures_text,figures_text),
+            'RS': (rs_display,rs_display,rs_text,rs_text),
+            'GA': (ga_display,ga_display,ga_text,ga_text),
             'ta': ((64,64,32),(64,80,64),(40,40,24),(40,48,40)),
         })
 

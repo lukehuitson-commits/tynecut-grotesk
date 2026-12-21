@@ -217,8 +217,11 @@ def display_joins(font, lean):
                 ease_bar(char, gs[name]._getGlyphInstance(), points, lean, 8)
                 return [(round(x) if lean else 4*round(x/4), y) for x, y in points]
             row, square = bar(28), bar(0)
-        # Preserve the Light display drawings of 2, Z, v, w, x and the bowls.
-        reduction = 1. if char in '2Zvwxbdpqg' else .45
+        # Preserve the Light display drawings of Z, v, w, x and the bowls.
+        reduction = 1. if char in 'Zvwxbdpqg' else .45
+        if char == '2':
+            # Start with the full Regular display correction at Light.
+            reduction = 0.
         if char == 'G':
             # The diagonal of the lower bowl is about 15 units heavier
             # than the base at Light, compared with 11 at Regular.
@@ -229,6 +232,15 @@ def display_joins(font, lean):
             def scaled(points):
                 return [(round(x * scale), round(y * scale)) for x, y in points]
             delta = scaled(row)
+            if char == '2' and not lean and region.get('wght') == (-1, -1, 0):
+                # Keep the Light stroke near 137 units through the bend.
+                # Offset the inner edge only, keeping its entry tangent
+                # and the foot height. Text has a different outer curve.
+                large = (-6, -19, -28, -35, -38, -36, -30, -29)
+                small = (-10, -28, -44, -56, -60, -55, -48, -42)
+                for i, (dx, sx) in enumerate(zip(large, small), start=67):
+                    # Text supports add to the display master.
+                    delta[i] = (4 * (sx - dx if 'opsz' in region else dx), 0)
             if not region:
                 assert scale == 1
                 for i, (x, y) in enumerate(coords):
@@ -240,6 +252,20 @@ def display_joins(font, lean):
                 diff = [(u-x, v-y) for (u,v),(x,y) in zip(scaled(square), delta)]
                 support = dict(region, TCUT=(-1, -1, 0))
                 font['gvar'].variations[name].append(TupleVariation(support, diff))
+        if char == '2' and not lean:
+            # Smooth the inside of the heavy diagonal as it turns into
+            # the foot. Blend in above Bold and cancel at text sizes.
+            delta = [(0, 0)] * (count + 4)
+            for index, (dx, dy) in enumerate((
+                    (0, 1), (0, 2), (0, 5), (0, 7), (0, 8), (0, 9), (0, 9),
+                    (2, 7), (5, 4), (8, -1), (12, -4), (14, -7), (18, -6),
+                    (20, -2), (19, 0)), start=60):
+                delta[index] = (4 * dx, 4 * dy)
+            for zone, sign in display:
+                if 'wght' not in zone:
+                    support = dict(zone, wght=((700 - 350) / (900 - 350), 1, 1))
+                    font['gvar'].variations[name].append(TupleVariation(
+                        support, [(sign * dx, sign * dy) for dx, dy in delta]))
 
 
 def refine_r_shoulder(font, lean):
