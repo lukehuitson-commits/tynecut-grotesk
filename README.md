@@ -24,6 +24,14 @@ Install both TTFs for the full family. The WOFF2 files are for self-hosting on t
 | Sharpness | SHRP | 0–100 | 100 |
 | Optical size | opsz | 7.5–16 pt | 16 pt |
 
+## Newcastle & Gateshead
+
+The bridges join two places. The ampersand joins their names.
+
+Its upper curve and crossbar echo the arch and roadway of the Tyne Bridge, while the lower loop takes the distinctive lens shape of the Gateshead Millennium Bridge.
+
+![A solid yellow ampersand joins the outlined end of NEWCASTLE and the start of GATESHEAD on a dark green background.](documentation/article/03-ampersand.png)
+
 ## Sharpness
 
 The Sharpness slider changes the angle of the mitre on selected strokes. Set it to 0 for square ends, 50 for a 14° cut or 100 for the full 28° cut. The three As below show how the angle at the feet changes while the letter stays upright. The display drawing takes over at 15 pt, equivalent to 20 CSS pixels.
