@@ -42,7 +42,7 @@ The Sharpness slider changes the angle of the mitre on selected strokes. Set it 
 
 With optical sizing enabled, the joins open up at small sizes and the lowercase l gains a short foot. At 20px, some of the lighter joins and extra spacing remain. The full display drawing takes over at 16 pt (about 21.3 CSS pixels).
 
-<a href="documentation/tynecut-reading.png"><img src="documentation/tynecut-reading.png" width="800" alt="The same passage about the Tyne Bridge set in 10px Light (300) above 16px Regular (400), in dark green on yellow."></a>
+![Bold capitals and Regular Italic lowercase at 36px. The arched A and H open the first two lines of each passage in 16px Regular and 10px Light.](documentation/tynecut-reading.png)
 
 ## Figures and alternates
 
@@ -75,7 +75,7 @@ The build uses a temporary directory and checks the 2,000-unit output against th
 
 For the extended spacing, accents and tabular numeral tests, install HarfBuzz with its shared library and `hb-shape`, then run `bash sources/build.sh --proof`.
 
-On macOS, run `swift sources/render_reading.swift` to regenerate the [small text specimen](documentation/tynecut-reading.png) with Core Text. The labels refer to the font sizes at the intended image width of 800 CSS pixels. Narrower screens scale the image down.
+On macOS, run `swift sources/render_reading.swift` to regenerate the [small text specimen](documentation/tynecut-reading.png) with Core Text. The size labels refer to an image width of 800 CSS pixels. The image scales to fit the page.
 
 ## Editable UFOs
 
@@ -109,7 +109,7 @@ See the [Google Fonts preparation notes](documentation/google-fonts.md) for the 
 
 **1.101 · 22 December 2026**
 
-Aligned the bowl of g with e and s, opened the shoulder of r and balanced the joins of w. Eased the inside curves of u and upright a at 10–12px. At around 20px, lightened the join of k and tightened ks, yi and upright ra. Refined kn, dv, ly and several pairs beginning with x, including xt and xp. Added a reading specimen in Light and Regular.
+Aligned the bowl of g with e and s, opened the shoulder of r and balanced the joins of w. Eased the inside curves of u and upright a at 10–12px. At around 20px, lightened the join of k and tightened ks, yi and upright ra. Refined kn, dv, ly and several pairs beginning with x, including xt and xp. Gave adjacent lowercase f crossbars a little more room in lighter weights at small sizes. At 20px in Medium, opened the inner joins of w and thinned the crossbar of e in both styles. Tightened 18 pairs around X and x, including WX, XV, XX, nx and Xy. The adjustment varies with weight, sharpness and optical size. Added an alphabet specimen and two passages showing the arched A and H in 16px Regular and 10px Light.
 
 **1.101 · 19–21 December 2026**
 Updated the copyright link in the desktop and web fonts. Added the reproducible specimen artwork and mapped the mitre to the Sharpness slider in both styles.

@@ -1960,6 +1960,141 @@
         <dimension name="Optical Size" xvalue="-9830"/>
       </location>
     </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-16384" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-16384.-16384">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-16384"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-14746" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-16384.-14746">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-14746"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-13107" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-16384.-13107">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-13107"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-11469" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-16384.-11469">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-11469"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-9830" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-16384.-9830">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-9830"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-16384" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-14629.-16384">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-16384"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-14746" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-14629.-14746">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-14746"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-13107" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-14629.-13107">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-13107"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-11469" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-14629.-11469">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-11469"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-9830" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-14629.-9830">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-9830"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-16384" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-12873.-16384">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-16384"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-14746" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-12873.-14746">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-14746"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-13107" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-12873.-13107">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-13107"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-11469" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-12873.-11469">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-11469"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextFlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-9830" familyname="Tynecut Grotesk" stylename="Text Flat Italic" layer="support.5959.-12873.-9830">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-9830"/>
+      </location>
+    </source>
     <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.0.-16384.0" familyname="Tynecut Grotesk" stylename="Flat Italic">
       <location>
         <dimension name="Weight" xvalue="0"/>
@@ -3089,6 +3224,186 @@
       <location>
         <dimension name="Weight" xvalue="1490"/>
         <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-6554" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-16384.-6554">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-6554"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-6553" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-16384.-6553">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-6553"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-3277" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-16384.-3277">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-3277"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.-1638" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-16384.-1638">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-16384.0" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-16384.0">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-16384"/>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-6554" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-14629.-6554">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-6554"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-6553" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-14629.-6553">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-6553"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-3277" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-14629.-3277">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-3277"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.-1638" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-14629.-1638">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-14629.0" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-14629.0">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-14629"/>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-6554" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-12873.-6554">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-6554"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-6553" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-12873.-6553">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-6553"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-3277" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-12873.-3277">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-3277"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.-1638" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-12873.-1638">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-12873.0" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-12873.0">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-12873"/>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-6554" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-7607.-6554">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-6554"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-6553" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-7607.-6553">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-6553"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-3277" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-7607.-3277">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-3277"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-1638" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-7607.-1638">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-FlatItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.0" familyname="Tynecut Grotesk" stylename="Flat Italic" layer="support.5959.-7607.0">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
         <dimension name="Optical Size" xvalue="0"/>
       </location>
     </source>
@@ -4303,6 +4618,303 @@
         <dimension name="Weight" xvalue="1490"/>
         <dimension name="Sharpness" xvalue="0"/>
         <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-16384" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-7607.-16384">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-16384"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-14746" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-7607.-14746">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-14746"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-13107" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-7607.-13107">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-13107"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-11469" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-7607.-11469">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-11469"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-7607.-9830" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-7607.-9830">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-7607"/>
+        <dimension name="Optical Size" xvalue="-9830"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-16384" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-5851.-16384">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-16384"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-14746" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-5851.-14746">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-14746"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-13107" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-5851.-13107">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-13107"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-11469" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-5851.-11469">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-11469"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-9830" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-5851.-9830">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-9830"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-6554" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-5851.-6554">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-6554"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-6553" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-5851.-6553">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-6553"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-16384" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-4096.-16384">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-16384"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-14746" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-4096.-14746">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-14746"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-13107" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-4096.-13107">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-13107"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-11469" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-4096.-11469">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-11469"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-9830" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-4096.-9830">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-9830"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-6554" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-4096.-6554">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-6554"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-6553" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-4096.-6553">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-6553"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-16384" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-2341.-16384">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-16384"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-14746" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-2341.-14746">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-14746"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-13107" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-2341.-13107">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-13107"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-11469" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-2341.-11469">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-11469"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-9830" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-2341.-9830">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-9830"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-6554" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-2341.-6554">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-6554"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-6553" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.-2341.-6553">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-6553"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-16384" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.0.-16384">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-16384"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-14746" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.0.-14746">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-14746"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-13107" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.0.-13107">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-13107"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-11469" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.0.-11469">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-11469"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-9830" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.0.-9830">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-9830"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-6554" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.0.-6554">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-6554"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-TextItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-6553" familyname="Tynecut Grotesk" stylename="Text Italic" layer="support.5959.0.-6553">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-6553"/>
       </location>
     </source>
     <source filename="TynecutGrotesk-TextFlatBlackItalic.ufoz" name="TynecutGrotesk-Italic.16384.-16384.-16384" familyname="Tynecut Grotesk" stylename="Text Flat Black Italic">
@@ -6066,6 +6678,114 @@
       <kerning mute="1"/>
       <location>
         <dimension name="Weight" xvalue="1490"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-3277" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-5851.-3277">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-3277"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.-1638" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-5851.-1638">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-5851.0" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-5851.0">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-5851"/>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-3277" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-4096.-3277">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-3277"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.-1638" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-4096.-1638">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-4096.0" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-4096.0">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-4096"/>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-3277" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-2341.-3277">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-3277"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.-1638" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-2341.-1638">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.-2341.0" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.-2341.0">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="-2341"/>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-3277" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.0.-3277">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-3277"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.-1638" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.0.-1638">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
+        <dimension name="Sharpness" xvalue="0"/>
+        <dimension name="Optical Size" xvalue="-1638"/>
+      </location>
+    </source>
+    <source filename="TynecutGrotesk-BlackItalic.ufoz" name="TynecutGrotesk-Italic.5959.0.0" familyname="Tynecut Grotesk" stylename="Black Italic" layer="support.5959.0.0">
+      <info mute="1"/>
+      <kerning mute="1"/>
+      <location>
+        <dimension name="Weight" xvalue="5959"/>
         <dimension name="Sharpness" xvalue="0"/>
         <dimension name="Optical Size" xvalue="0"/>
       </location>

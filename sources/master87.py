@@ -381,11 +381,53 @@ def diagonal_spacing():
         yield pair, terms
 
 
+def x_spacing():
+    # Additional tightening on the 2,000-unit grid. Rows give the square
+    # and full cuts at Regular, Bold and Black. Light follows Regular.
+    # Preserve the tips of the square Black diagonals and leave half
+    # the adjustment at the smallest optical master.
+    rows = (
+        (('WX', 'XW'), (36, 22, 0), (52, 52, 40)),
+        (('VX', 'XV'), (44, 28, 8), (64, 64, 48)),
+        (('XX',),      (52, 32, 8), (72, 72, 56)),
+        (('IX',),      (26, 22, 10), (36, 36, 28)),
+        (('XI', 'XL'), (24, 20, 8), (32, 32, 24)),
+        (('wx', 'xw'), (32, 16, 0), (44, 40, 28)),
+        (('vx', 'xv'), (38, 18, 0), (52, 46, 36)),
+        (('xx',),      (44, 22, 0), (60, 52, 40)),
+        (('nx', 'ux'), (30, 24, 12), (40, 34, 26)),
+        (('yx',),      (16, 10, 0), (24, 20, 12)),
+        (('Xy',),      (66, 52, 38), (80, 68, 56)),
+        (('Xb',),      (24, 18, 8), (34, 30, 22)),
+    )
+    pairs = {}
+    for names, flat, cut in rows:
+        corners = tuple(tuple(-scale * v for v in values)
+                        for scale in (4, 2) for values in (flat, cut))
+        for pair in names:
+            pairs[pair] = corners
+    yield from optical_pairs(pairs=pairs)
+
+
+def small_ff():
+    # Keep a sliver of paper between the two crossbars in small text.
+    # Normalised opsz anchors at 10, 14, 16 and 20 CSS pixels. The
+    # original spacing returns at SemiBold and in the display drawing.
+    small, body, end = -9830/16384, -6553/16384, -1638/16384
+    semibold = 5959/16384
+    for size, units in (((-1, -1, small), 30), ((-1, small, body), 30),
+                        ((small, body, end), 24)):
+        yield {'opsz': size}, 4 * units
+        for high in ((0, semibold, 1), (semibold, 1, 1)):
+            yield {'opsz': size, 'wght': high}, -4 * units
+
+
 def refine_pairs(f):
     # Run after marks96 has composed the full alphabet, so even late
     # additions such as Ǎ and Ǩ share these pairs and their alternates.
     groups={}
-    for c,names in variants(f).items():
+    forms = variants(f)
+    for c,names in forms.items():
         if c=='į':continue  # the ogonek approaches the lower arm of x or k
         base='i' if c=='ı' else unicodedata.normalize('NFD',c)[0]
         groups.setdefault(base,[]).extend(sorted(set(names)))
@@ -405,6 +447,17 @@ def refine_pairs(f):
             extra[key] = [({}, base)] + [(zone, value) for zone, value in combined if zone]
     add_lookup(f,extra)
 
+    # Keep these adjustments additive to the existing text fit of xx,
+    # nx and ux. The ogonek of capital Į nearly meets X in square Black.
+    x_pairs = {}
+    for (a, b), terms in x_spacing():
+        left, right = set(groups[a]), set(groups[b])
+        if (a, b) == ('X', 'I'):
+            right.difference_update(forms['Į'])
+        for key in product(sorted(left), sorted(right)):
+            x_pairs[key] = terms
+    add_lookup(f, x_pairs)
+
     # Keep the new size peaks in a separate lookup. Sharing a variation
     # grid would re-round existing pairs even outside this size range.
     adjustments = {}
@@ -418,6 +471,9 @@ def refine_pairs(f):
         for key in product(sorted(set(groups[a])), sorted(set(groups[b]))):
             adjustments[key] = terms
     add_lookup(f, adjustments)
+    # Isolate these knots so other positioning rows retain their rounding.
+    lower_f = f.getBestCmap()[ord('f')]
+    add_lookup(f, {(lower_f, lower_f): list(small_ff())})
 
 
 def apply(f):

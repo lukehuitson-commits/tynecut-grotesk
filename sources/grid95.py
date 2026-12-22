@@ -151,7 +151,8 @@ def drawings(src,out):
     assert hv.LsbMap is None and hv.RsbMap is None
     cut={src.getBestCmap()[ord(c)]:c for c in CORNERS}
     cmap = src.getBestCmap()
-    isolated = {cmap[ord('k')]: (READING_OPSZ,), cmap[ord('u')]: SMALL_OPSZ}
+    isolated = {cmap[ord(c)]: (READING_OPSZ,) for c in 'kwe'}
+    isolated[cmap[ord('u')]] = SMALL_OPSZ
     if not src['post'].italicAngle:
         isolated[cmap[ord('a')]] = SMALL_OPSZ
     for n in src.getGlyphOrder():

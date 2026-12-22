@@ -5,7 +5,7 @@ from fontTools.misc.fixedTools import floatToFixedToFloat
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 import grid95
 from text81 import profile, variants
-from master87 import SMALL_OPSZ, display_profile, reading_profile, weight_profile
+from master87 import READING_OPSZ, SMALL_OPSZ, display_profile, reading_profile, weight_profile
 
 # Fractions of the Regular-to-Light drawing difference in the small master.
 # Dense junctions and stacked bowls need more relief than open shapes.
@@ -498,6 +498,26 @@ def refine_small_joins(font, lean):
                 font['gvar'].variations[name].append(TupleVariation(support, row))
 
 
+def refine_medium_text(font, lean):
+    # The mapped weight coordinates for Regular, Medium and SemiBold.
+    # Peak at 15 pt (20 CSS px) and leave 12 pt and display unchanged.
+    zone = dict(wght=(0, 1490/16384, 5959/16384), opsz=READING_OPSZ)
+    # Deepen the three inner corners of w without moving its ends.
+    # Raise the underside of the e bar and blend into the bowl, leaving
+    # the eye and the outer contour of the bowl in place.
+    for char, ends, offsets in (
+        ('w', [12], {3: -14, 6: -14, 11: 14}),
+        ('e', [75, 101], {37: 6, 38: 6, 39: 4, 40: 3, 41: 2, 42: 1}),
+    ):
+        name = font.getBestCmap()[ord(char)]
+        glyph = font['glyf'][name]
+        assert glyph.endPtsOfContours == ends
+        row = [(0, 0)] * (len(glyph.coordinates) + 4)
+        for i, dy in offsets.items():
+            row[i] = (4 * round(lean * dy), 4 * dy)
+        font['gvar'].variations[name].append(TupleVariation(zone, row))
+
+
 def refine_reading_k(font, lean):
     # Relieve the stem contact and the junction of the two diagonals.
     # Keep the stem width, arm tips, leg landing and advance intact.
@@ -583,6 +603,7 @@ def apply(font):
     display_joins(font, lean)
     refine_text_x(font, lean)
     refine_reading_k(font, lean)
+    refine_medium_text(font, lean)
     refine_small_joins(font, lean)
     refine_superior_two(font)
     refine_r_shoulder(font, lean)
