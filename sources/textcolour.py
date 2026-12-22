@@ -1,8 +1,11 @@
 """Balance Latin text and display joins without changing the spacing grid."""
 from math import radians, tan
+import numpy as np
+from fontTools.misc.fixedTools import floatToFixedToFloat
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
+import grid95
 from text81 import profile, variants
-from master87 import display_profile, weight_profile
+from master87 import SMALL_OPSZ, display_profile, reading_profile, weight_profile
 
 # Fractions of the Regular-to-Light drawing difference in the small master.
 # Dense junctions and stacked bowls need more relief than open shapes.
@@ -96,7 +99,7 @@ def join_relief(char, points, lean):
     elif char == 'w':
         # The small master scales these to 12 units at 14px.
         assert points == 13
-        offsets = {3: (0, -14), 7: (0, -14), 11: (0, 14)}
+        offsets = {3: (0, -14), 6: (0, -14), 11: (0, 14)}
     elif char == 'r':
         assert points == 31
         # Ease the shoulder into the stem. Preserve both tip tangents.
@@ -183,7 +186,7 @@ def display_joins(font, lean):
                    for i, (x, y) in join_relief('r', 31, 0).items()}),
         'v': (7, {3: (0, -18)}),
         # Only open the three inner joins. Keep both feet and all tips.
-        'w': (13, {3: (0, -22), 7: (0, -22), 11: (0, 24)}),
+        'w': (13, {3: (0, -22), 6: (0, -22), 11: (0, 24)}),
         'x': (12, {i: (round(x / 4), round(y / 4))
                    for i, (x, y) in join_relief('x', 12, 0).items()}),
         'p': (77, {i: (round(x / 4), round(y / 4))
@@ -326,6 +329,189 @@ def refine_r_shoulder(font, lean):
             font['gvar'].variations[name].append(TupleVariation(region, delta))
 
 
+def refine_display_joins(font, lean):
+    # At 20px Light needs slightly more clearance than Regular. Move only
+    # the inside of the g bowl and r shoulder. Off-curve shifts are in 2k
+    # units. Average adjacent shifts at each intervening on-curve point.
+    def shifts(char, light):
+        if char == 'g':
+            arc = ((0, 0), (4, 0), (8, 4), (4, 6), (0, 2), (0, 0)) if light else (
+                   (0, 0), (2, 0), (4, 2), (2, 4), (0, 2), (0, 0))
+            return {114 + side * k: (x, side * y)
+                    for side in (-1, 1)
+                    for k, (x, y) in zip(range(1, 12, 2), arc)}
+        shoulder = ((0, 0), (-1, 2), (-3, 6), (-6, 9), (-3, 9), (0, 5)) if light else (
+                    (0, 0), (0, 1), (-2, 3), (-3, 5), (-1, 5), (0, 3))
+        return dict(zip(range(18, 29, 2), shoulder))
+
+    cmap = font.getBestCmap()
+    for char, count in (('g', 151), ('r', 31)):
+        name = cmap[ord(char)]
+        glyph = font['glyf'][name]
+        assert len(glyph.coordinates) == count
+
+        def row(light):
+            offsets = shifts(char, light)
+            assert all(not glyph.flags[i] & 1 for i in offsets)
+            for i in range(min(offsets) + 1, max(offsets), 2):
+                offsets[i] = tuple((a + b) / 2 for a, b in zip(offsets[i-1], offsets[i+1]))
+            values = [(0, 0)] * (count + 4)
+            for i, (x, y) in offsets.items():
+                values[i] = round(4 * (x + lean * y)), round(4 * y)
+            return values
+
+        regular, light = row(False), row(True)
+        difference = [(x-u, y-v) for (x,y), (u,v) in zip(light, regular)]
+        for region, sign in display_profile():
+            if not region:
+                for i, (dx, dy) in enumerate(regular[:count]):
+                    x, y = glyph.coordinates[i]
+                    glyph.coordinates[i] = x + dx, y + dy
+            else:
+                delta = [(sign * x, sign * y) for x, y in regular]
+                font['gvar'].variations[name].append(TupleVariation(region, delta))
+            if 'wght' not in region:
+                support = dict(region, wght=(-1, -1, 0))
+                delta = [(sign * x, sign * y) for x, y in difference]
+                font['gvar'].variations[name].append(TupleVariation(support, delta))
+
+
+def _g_quadrant(side, pole, reach):
+    """Fit six joined quadratic segments between the stem and a horizontal pole."""
+    # Cubic quarter-ellipse with a little of the original join relief.
+    # Convert the cubic to quadratic spline handles at the six midpoints
+    # by subtracting its second derivative times (1/6)**2 / 8.
+    k = 4 * (2**.5 - 1) / 3 + reach
+    h, v = k + .012, k - .012
+    t = np.arange(1, 12, 2) / 12
+    u = 1 - t
+    x = u*u*(1+2*t) + 3*h*t*t*u - ((6*h-6) + (12-18*h)*t)/288
+    y = t*t*(1+2*u) + 3*v*u*u*t - ((6-12*v) + (18*v-12)*t)/288
+    x[0] = y[-1] = 1
+    return np.column_stack((pole[0] + x*(side[0]-pole[0]),
+                            side[1] + y*(pole[1]-side[1])))
+
+
+def _g_drawing(points, lean):
+    """Redraw a single-storey g in upright, 2,000-unit design coordinates."""
+    p = points.copy()
+    p[:, 0] -= lean * p[:, 1]
+    old = p.copy()
+    assert p[50, 1] == 24 and p[74, 1] == 1038
+    # Match the -22 overshoot of e, o and s. Extend both outlines by
+    # the same amount, with a further two units of relief at each pole.
+    p[38:87, 1] -= 46 * (1038 - old[38:87, 1]) / (1038 - 24)
+    p[102:, 1] -= 46 * (old[126, 1] - old[102:, 1]) / (old[126, 1] - old[102, 1])
+    left = np.arange(127, 150, 2)
+    t = (left - 138) / 12
+    p[left, 0] -= 2 * np.sin(np.pi*t)**2 + 1.5 * (1 - t*t)**2
+    p[138, 0] -= 1.5
+    p[left, 1] -= 2 * np.sin(np.pi*t/2)
+
+    # Spread the stem-side curve over the whole quadrant. Keep slightly
+    # more room above centre to avoid building up weight at the shoulder.
+    p[114] += (4, 10)
+    for sign, outside, amount in ((1, 74, 1.20), (-1, 50, 1.02)):
+        pole, mid = 114 + sign*12, 114 + sign*6
+        centre = np.array([old[pole, 0], old[114, 1]])
+        # Normalised diagonal radius is 1 on an ellipse. The existing
+        # text masters have extra clearance here, especially in Light.
+        radius = (old[mid] - centre) / (old[114] - old[pole])
+        excess = np.linalg.norm(radius) - 1
+        p[pole, 1] += sign*2
+        handles = 114 + sign*np.arange(1, 12, 2)
+        p[handles] = _g_quadrant(p[114], p[pole], amount*excess)
+        # Recut the outside notch with the inside curve so the rounder
+        # counter does not thicken either join.
+        i = np.arange(1, 13)
+        p[outside + sign*i, 1] -= sign * 326 * excess * (i/12)**2
+
+    # Horizontal tangents at all four poles, including the repeated
+    # closing point of the counter. Hold the leftmost tangent vertical.
+    p[49, 1] = p[51, 1] = p[50, 1]
+    p[73, 1] = p[75, 1] = p[74, 1]
+    p[137, 0] = p[139, 0] = p[138, 0]
+    p[150] = p[102]
+    p[127, 1], p[149, 1] = p[126, 1], p[102, 1]
+    for start in (38, 50, 62, 74, 102, 114, 126, 138):
+        i = start + np.arange(2, 12, 2)
+        p[i] = (p[i-1] + p[i+1]) / 2
+    p[:, 0] += lean * p[:, 1]
+
+    # Keep the descender depth and tip width. Dip the return gently
+    # in the heavier drawings to keep the space below the bowl open.
+    stem = old[89, 0] - old[37, 0]
+    dip = 4 + 13 * np.clip((stem - 145) / 165, 0, 1)
+    p[2:12, 1] -= dip * (np.arange(2, 12)/12)**2
+    p[12:27, 1] -= dip
+    p[27:37, 1] -= dip * (1 - (np.arange(2, 12)/12)**2)
+    return p
+
+
+def align_g_bowl(font, lean):
+    # The cut translates the bowl without changing its shape. Compute
+    # deltas just at the existing weight and optical-size breakpoints.
+    name = font.getBestCmap()[ord('g')]
+    glyph = font['glyf'][name]
+    assert glyph.endPtsOfContours == [101, 150]
+    variations = font['gvar'].variations[name]
+    # Original and newly added supports can differ by less than one
+    # F2Dot14 step. Merge those knots before fitting, exactly as they
+    # will be encoded in gvar, or the overlapping deltas double at 14px.
+    keys = tuple(tuple(tuple(floatToFixedToFloat(x, 14) for x in tent)
+                       for tent in grid95.key(v.axes)) for v in variations)
+    weights, _, sizes = grid95.knots(keys)
+    axes = weights, (0.,), sizes
+    base = grid95.coords(font, name)
+    rows = np.array([v.coordinates for v in variations]).reshape(len(keys), -1)
+    drawings = grid95.field(base, keys, rows, axes)
+    shifts = np.zeros_like(drawings, dtype=np.int32)
+    for loc in np.ndindex(drawings.shape[:3]):
+        old = drawings[loc][:-8].reshape(-1, 2)
+        delta = _g_drawing(old, lean) - old
+        shifts[loc][:-8] = grid95.quantize(4 * delta.ravel())
+    default, terms = grid95.encode(axes, shifts)
+    grid95.setpoints(glyph, (base + default)[:-8].reshape(-1, 2))
+    for region, row in terms:
+        variations.append(TupleVariation(region, [tuple(p) for p in row.reshape(-1, 2).tolist()]))
+
+
+def refine_small_joins(font, lean):
+    # Ease the inner curve at the lower right. Preserve the poles and
+    # their tangents, stem widths and advances. Italic a has a round bowl.
+    curves = {'u': (56, 44, [(0, -1), (1, -3), (3, -5), (5, -6), (6, -6),
+                              (6, -4), (5, -2), (3, -1), (1, 0)])}
+    if not lean:
+        curves['a'] = (130, 93, [(0, -1), (1, -3), (3, -6), (5, -8), (7, -8),
+                                 (8, -6), (7, -4), (4, -2), (1, -1)])
+    for char, (count, start, shifts) in curves.items():
+        name = font.getBestCmap()[ord(char)]
+        assert len(font['glyf'][name].coordinates) == count
+        # A smaller correction in Light. Interpolate through Regular
+        # and fade away by Bold. The size correction ends at 14px.
+        for size in SMALL_OPSZ:
+            for region, factor in [*weight_profile(), ({'wght': (-1, -1, 0)}, -.4)]:
+                row = [(0, 0)] * (count + 4)
+                for i, (x, y) in enumerate(shifts, start):
+                    row[i] = (4 * round(factor * (x + lean * y)), 4 * round(factor * y))
+                support = dict(region, opsz=size)
+                font['gvar'].variations[name].append(TupleVariation(support, row))
+
+
+def refine_reading_k(font, lean):
+    # Relieve the stem contact and the junction of the two diagonals.
+    # Keep the stem width, arm tips, leg landing and advance intact.
+    name = font.getBestCmap()[ord('k')]
+    glyph = font['glyf'][name]
+    assert glyph.endPtsOfContours == [11] and all(b & 1 for b in glyph.flags)
+    row = [(0, 0)] * 16
+    for i, dx, dy in ((3, 0, -10), (6, -10, 0), (9, 0, 8), (10, 0, 14)):
+        row[i] = (4 * round(dx + lean * dy), 4 * dy)
+    for zone, sign in reading_profile():
+        values = [(x * sign, y * sign) for x, y in row]
+        font['gvar'].variations[name].append(TupleVariation(zone, values))
+
+
 def refine_text_x(font, lean):
     # Inset the four inside corners equally at the two text masters.
     # Keep the ends, advance and display drawing fixed. Follow the italic
@@ -346,7 +532,7 @@ def apply(font):
     lean = tan(radians(-font['post'].italicAngle))
     forms = variants(font)
     # Use the same optical tents as the fine join adjustments. They
-    # vanish at 15pt (20px). The correction peaks at Regular, is reduced
+    # vanish at the display master. The correction peaks at Regular, is reduced
     # for Light, and tapers to zero at Bold in the existing weight map.
     # Reuse the 15-degree master. Adding an extra knot would change
     # which intermediate display outlines are rounded to the 2k grid.
@@ -396,5 +582,9 @@ def apply(font):
                                [(u-x, v-y) for (u,v),(x,y) in zip(target, base)])
     display_joins(font, lean)
     refine_text_x(font, lean)
+    refine_reading_k(font, lean)
+    refine_small_joins(font, lean)
     refine_superior_two(font)
     refine_r_shoulder(font, lean)
+    refine_display_joins(font, lean)
+    align_g_bowl(font, lean)

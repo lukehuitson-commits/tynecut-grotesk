@@ -13,6 +13,16 @@ def weight_profile():
     for high in ((0,k,1),(k,1,1)):
         yield {'wght':high},-1
 
+# Fixed-point normalised coordinates for the 10–12px plateau and 14px stop.
+SMALL_OPSZ = ((-1, -1, -13107/16384), (-1, -13107/16384, -9830/16384))
+READING_OPSZ = (-6553/16384, -1638/16384, 0)
+
+def reading_profile():
+    # 12, 15 and 16 pt in the final optical map. Leave both the small
+    # size and the default display drawing intact. Fade out by Bold.
+    for region, sign in weight_profile():
+        yield dict(region, opsz=READING_OPSZ), sign
+
 def display_profile():
     # Text already has its own corrected values. Interpolate the difference
     # over 14–20px without stacking a second correction at 10px or 14px.
@@ -339,20 +349,28 @@ def capital_and_x_pairs(italic=False):
         })
 
 
-def x_spacing():
+def diagonal_spacing():
     # Additional tightening in 2k units at square and full cuts. The two
-    # sides of i start with different spacing. Retain the close fit of
-    # lx, rx and xt and leave the sidebearings alone.
+    # sides of i start with different spacing. Keep the existing fit
+    # through 14px and taper the display adjustments out by Bold.
+    stems = dict.fromkeys(('x' + c for c in 'bhkmnpru'), (36, 52))
     text = {
         'ix': (64, 80), 'xi': (48, 64), 'xl': (56, 72),
         'sx': (36, 36), 'xs': (48, 48), 'xx': (24, 56),
-        **dict.fromkeys(('x' + c for c in 'bhkmnpru'), (36, 52)),
+        **stems,
         **dict.fromkeys((c + 'x' for c in 'dghmnqu'), (36, 52)),
     }
-    display = {'ix': (56, 68), 'xi': (16, 28)}
-    for pair, small in text.items():
+    display = {
+        'ix': (56, 68), 'xi': (16, 28),
+        **stems, 'xl': (36, 52),
+        # Match the n stem despite the extra display bearing on p.
+        'xp': (46, 62),
+        # The t crossbar limits the adjustment at both cuts.
+        'xt': (30, 30), 'kn': (40, 40), 'dv': (26, 32), 'ly': (36, 42),
+    }
+    for pair in {**text, **display}:
         terms = []
-        for family, (flat, cut) in ((profile, small),
+        for family, (flat, cut) in ((profile, text.get(pair, (0, 0))),
                                    (display_profile, display.get(pair, (0, 0)))):
             if not (flat or cut):
                 continue
@@ -378,7 +396,7 @@ def refine_pairs(f):
     for (a,b),terms in capital_and_x_pairs(italic=bool(f['head'].macStyle & 2)):
         for key in product(groups[a],groups[b]):
             extra[key]=terms
-    for (a, b), terms in x_spacing():
+    for (a, b), terms in diagonal_spacing():
         for key in product(sorted(set(groups[a])), sorted(set(groups[b]))):
             # xi already has a default advance. Combine the two constants
             # because a positioning record can only store one base value.
@@ -386,6 +404,20 @@ def refine_pairs(f):
             base = sum(value for zone, value in combined if not zone)
             extra[key] = [({}, base)] + [(zone, value) for zone, value in combined if zone]
     add_lookup(f,extra)
+
+    # Keep the new size peaks in a separate lookup. Sharing a variation
+    # grid would re-round existing pairs even outside this size range.
+    adjustments = {}
+    # The open underside of r faces a double-storey a only in upright.
+    # Italic a already fits r like o. Share ks and yi across styles.
+    reading = {'ks': 40, 'yi': 30}
+    if not f['post'].italicAngle:
+        reading['ra'] = 22
+    for (a, b), units in reading.items():
+        terms = [(region, -4 * units * sign) for region, sign in reading_profile()]
+        for key in product(sorted(set(groups[a])), sorted(set(groups[b]))):
+            adjustments[key] = terms
+    add_lookup(f, adjustments)
 
 
 def apply(f):

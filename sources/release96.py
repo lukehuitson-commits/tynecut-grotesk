@@ -36,6 +36,16 @@ def display_space(f):
     advances.update(append_rows(f, 'HVAR', {space: row}))
 
 
+def reading_sizes(f):
+    # Keep the original positions through 12pt. Ease more gradually into
+    # display, retaining one sixth of the 10.5pt drawing at 15pt. Remap
+    # after constructing all masters in their original design space.
+    sizes = f['avar'].segments['opsz']
+    assert sizes[-4819/16384] == -3277/16384 and sizes[-1928/16384] == 0
+    sizes[-4819/16384] = -4096/16384  # 13.5pt (18px)
+    sizes[-1928/16384] = -1638/16384  # 15pt (20px)
+
+
 def prepare(f,license_file):
     f.ensureDecompiled()
     old=f.getGlyphOrder()[:]
@@ -47,6 +57,7 @@ def prepare(f,license_file):
     master87.refine_pairs(f)
     display_space(f)
     textcolour.apply(f)
+    reading_sizes(f)
     names=f['name']
     notice=license_file.read_text().splitlines()[0]
     assert notice.startswith('Copyright 2026 The Tynecut Grotesk Project Authors (')

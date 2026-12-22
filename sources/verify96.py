@@ -29,6 +29,27 @@ def values(f,n,axes):
         else:factors=(factors[:,None,:]*projection[None,:,:]).reshape(-1,len(vs))
     return base+np.einsum('ik,kj->ij',factors,tensor)
 
+def verify_g_bowl(font, drawings):
+    # Check every vertex, including the optical-size breakpoints between
+    # the small and display drawings. A coincident pair of rounded gvar
+    # supports can leave the default outline correct but distort a join.
+    xy = drawings[:, :-8].reshape(-1, 151, 2).copy()
+    y = xy[:, :, 1]
+    assert np.all(y[:, 49:52] == -22), 'g must share the e and s overshoot'
+    assert np.all(y[:, 73:76] == 1038)
+    assert np.all(y[:, 50] - y[:, 25] >= 160), 'g tail clearance'
+    assert np.allclose(xy[:, 102], xy[:, 150])
+    xy[:, :, 0] -= y * np.tan(np.deg2rad(-font['post'].italicAngle))
+    # Compare each corner with an ellipse through the same extrema.
+    # Retain modest extra space towards the stem in small text.
+    for pole in (102, 126):
+        mid = (114 + pole) // 2
+        centre = np.column_stack((xy[:, pole, 0], y[:, 114]))
+        diagonal = (xy[:, mid] - centre) / (xy[:, 114] - xy[:, pole])
+        radii = np.linalg.norm(diagonal, axis=1)
+        assert np.all((radii > .99) & (radii < 1.10)), ('g counter', pole, radii.min(), radii.max())
+
+
 def verify_superior_two(font):
     # The superscript has a separate drawing. Matching Unicode and sups
     # alone cannot catch swelling where the diagonal turns into the foot.
@@ -85,6 +106,8 @@ def verify(reference,folder,name):
         assert g['name'].getDebugName(5)=='Version '+VERSION
         assert abs(g['head'].fontRevision-float(VERSION)) < .00001
         assert g['name'].getDebugName(3)==VERSION+';LHUI;'+g['name'].getDebugName(6)
+        small_g = g.getBestCmap()[ord('g')]
+        small_w = g.getBestCmap()[ord('w')]
         arcs={f.getBestCmap()[ord(c)] for c in CORNERS}
         peaks={'regular grid':0,'fitted curves':0,'advance':0}
         count=checks=0
@@ -105,7 +128,16 @@ def verify(reference,folder,name):
             assert not any(row.values()),('inconsistent advances',n)
             supports=[key(v.axes) for v in [*vs,*f['gvar'].variations.get(n,[])]]
             axes=knots(supports)
-            diff=np.abs(values(f,n,axes)/4-values(g,n,axes))
+            drawings = values(g,n,axes)
+            if n == small_g:
+                verify_g_bowl(g, drawings)
+            if n == small_w:
+                # The valleys and the two inner terminal tips must match
+                # in height, allowing one unit of independent grid fitting.
+                y = drawings[:, 1:-8:2]
+                for i, j in ((3, 6), (2, 7)):
+                    assert np.max(np.abs(y[:, i] - y[:, j])) <= 1.001, ('w', i, j)
+            diff=np.abs(values(f,n,axes)/4-drawings)
             count+=len(diff)
             checks+=diff.size
             category='fitted curves' if n in arcs else 'regular grid'

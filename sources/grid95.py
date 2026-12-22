@@ -145,13 +145,30 @@ def store_row(builder,rows):
     return builder.storeDeltas([int(v) for k,v in rows])
 
 def drawings(src,out):
+    from master87 import READING_OPSZ, SMALL_OPSZ
     store=OnlineVarStoreBuilder(TAGS)
     hv=out['HVAR'].table
     assert hv.LsbMap is None and hv.RsbMap is None
     cut={src.getBestCmap()[ord(c)]:c for c in CORNERS}
+    cmap = src.getBestCmap()
+    isolated = {cmap[ord('k')]: (READING_OPSZ,), cmap[ord('u')]: SMALL_OPSZ}
+    if not src['post'].italicAngle:
+        isolated[cmap[ord('a')]] = SMALL_OPSZ
     for n in src.getGlyphOrder():
         base=coords(src,n)
         vs=src['gvar'].variations.get(n,[])
+        # These corrections are already whole production units. Preserve
+        # their tents separately so their extra optical knots cannot change
+        # the grid fitting of other points or the advance at smaller sizes.
+        direct = []
+        if n in isolated:
+            exact_sizes = isolated[n]
+            for v in vs:
+                if v.axes.get('opsz') in exact_sizes:
+                    row = np.asarray(v.coordinates).flatten()
+                    assert not (row % SCALE).any() and not row[-8:].any()
+                    direct.append((v.axes, row // SCALE))
+            vs = [v for v in vs if v.axes.get('opsz') not in exact_sizes]
         keys=tuple(key(v.axes) for v in vs)
         axes=knots(keys)
         deltas=np.asarray([v.coordinates for v in vs]).reshape(len(vs),len(base))
@@ -164,6 +181,7 @@ def drawings(src,out):
             default,terms=encode(axes,target)
         else:
             default,terms=compact(axes,ideal)
+        terms.extend(direct)
         g=out['glyf'][n]
         setpoints(g,default[:-8].reshape(-1,2))
         assert default[-6]==out['hmtx'][n][0]

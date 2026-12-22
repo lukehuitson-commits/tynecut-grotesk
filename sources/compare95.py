@@ -20,7 +20,7 @@ import numpy as np
 
 
 WEIGHTS=(300,400,500,600,700,800,900)
-LOCATIONS=list(product(WEIGHTS,(0,14,28),(7.5,8.25,9,9.75,10.5,11.25,12,13.5,15,16)))
+LOCATIONS=list(product(WEIGHTS,(0,14,28),(7.5,8.25,9,9.75,10.5,11.25,12,13.5,14.25,15,15.75,16)))
 LOCATIONS += [(350,3,8.25),(450,21,9.75),(553,13,10.125),(827,26,12.75)]
 PAIRS=('Ty Ta Tc Te To Ts Tu Tr Tw Tv Th Tý Té Tõ Tŕ Tü Tà Tç '
        'AB AD AE AF AH AI AK AL AM AN AP AR Al Ál Aľ Ąļ At An In Le Wi Wh My Ev Ew Ey Fo '
@@ -33,6 +33,8 @@ PAIRS=('Ty Ta Tc Te To Ts Tu Tr Tw Tv Th Tý Té Tõ Tŕ Tü Tà Tç '
        'Vi iv vi Vı ıv ív ìv ïv Vï Pr Pŕ Pŗ Př Cu Cú Çu Čü '
        'ax áx ąx xi xı xí xï xį ix ıx íx ïx įx '
        'xs sx xš śx xl xľ xx xb xh xk xm xn xp xr xu dx gx hx mx nx qx ux lx rx tx xg '
+       'xň xř xť xü ķņ ǩñ dv ďv ly lý ļÿ ľy '
+       'ks ķs ǩś kš kș ra rá rą ŕa řá ŗä yi yí ýi ÿï yı yį yn ri '
        'kı kí kî kï kį ķi ǩī sk il ik Ki KI '
        'Ex Éx Ęx Ẽx ex EX eX '
        'Ar Ár Aŕ Aŗ Ař Ǎř Ąŗ ar aR '
